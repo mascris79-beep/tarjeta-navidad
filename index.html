@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>¡Feliz Navidad! — Tarjeta de Cristian</title>
+    <meta name="description" content="Una tarjeta de Navidad para familia y amigos: nieve, un árbol con luces, un villancico y tres deseos para ti. ¡Feliz Navidad!" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="¡Feliz Navidad!" />
+    <meta property="og:description" content="Toca para abrir tu tarjeta: nieve, luces, villancico y tres deseos para ti." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#07231b; --bg2:#0b3527; --ink:#fdf6e3; --muted:#b9cec2;
+        --gold:#e8c476; --gold-2:#f7dd9a; --red:#c93b3b; --red-2:#e2574c;
+        --panel:rgba(255,255,255,.05); --line:rgba(232,196,118,.32);
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; color:var(--ink); font-family:"Jost",system-ui,sans-serif;
+        background:linear-gradient(180deg,#04170f 0%,var(--bg) 36%,var(--bg2) 78%,#0e4030 100%);
+        min-height:100vh; overflow-x:hidden;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      #snow{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:3}
+      .moon{
+        position:fixed; top:30px; left:max(20px,5vw); width:52px; height:52px; border-radius:50%;
+        background:radial-gradient(circle at 36% 34%,#fffbe9,#f3dfae 62%,#dec27e);
+        box-shadow:0 0 42px 10px rgba(247,221,154,.26); z-index:0; pointer-events:none;
+      }
+      main{position:relative; z-index:2; max-width:880px; margin:0 auto; padding:0 20px 56px}
+      button{font-family:inherit; cursor:pointer; min-height:44px}
+      button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold-2); outline-offset:3px}
+
+      /* Botón de sonido: arriba a la derecha, sin tapar el árbol */
+      #btnSound{
+        position:fixed; top:16px; right:16px; z-index:10;
+        display:inline-flex; align-items:center; gap:8px;
+        background:rgba(4,23,15,.72); color:var(--ink);
+        border:1px solid var(--line); border-radius:999px;
+        padding:10px 16px; font-size:.92rem; font-weight:500;
+        backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+      }
+      #btnSound svg{width:19px; height:19px; flex:none}
+      #btnSound .waves{opacity:.25; transition:opacity .2s}
+      #btnSound.on .waves{opacity:1}
+      #btnSound .slash{opacity:1; transition:opacity .2s}
+      #btnSound.on .slash{opacity:0}
+
+      .hero{text-align:center; padding:56px 0 0}
+      .fecha{
+        letter-spacing:.42em; text-transform:uppercase; font-size:.78rem; color:var(--gold);
+        margin:0 0 18px; text-indent:.42em;
+      }
+      .fecha::before,.fecha::after{content:""; display:inline-block; vertical-align:middle; width:34px; height:1px; background:var(--line); margin:0 14px}
+      h1{
+        font-family:"Marcellus",serif; font-weight:400; margin:0;
+        font-size:clamp(2.7rem,10vw,5rem); line-height:1.08;
+      }
+      h1 .navidad{color:var(--gold-2); text-shadow:0 0 34px rgba(232,196,118,.35)}
+      .mensaje{max-width:560px; margin:20px auto 0; font-size:1.14rem; font-weight:300; line-height:1.65; color:#f0e9d4}
+      .firma{margin:14px 0 0; font-family:"Marcellus",serif; font-size:1.25rem; color:var(--gold)}
+
+      .tree-wrap{position:relative; max-width:520px; margin:8px auto 0}
+      .tree{display:block; width:100%; height:auto}
+      .light{animation:twinkle 1.6s ease-in-out infinite alternate}
+      @keyframes twinkle{from{opacity:.35}to{opacity:1}}
+      .star{transform-origin:260px 62px; animation:starpulse 2.4s ease-in-out infinite}
+      @keyframes starpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+      #wishToast{
+        min-height:1.8em; margin:2px auto 0; max-width:520px; text-align:center;
+        font-family:"Marcellus",serif; font-size:1.18rem; color:var(--gold-2); letter-spacing:.02em;
+      }
+
+      .acciones{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:18px 0 8px}
+      .btn{
+        border-radius:999px; padding:13px 26px; font-size:1rem; font-weight:500; letter-spacing:.02em;
+        display:inline-flex; align-items:center; gap:10px; transition:transform .15s ease,background .15s ease;
+      }
+      .btn:active{transform:scale(.97)}
+      .btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#2a1f05; border:1px solid var(--gold-2)}
+      .btn-ghost{background:rgba(255,255,255,.04); color:var(--ink); border:1px solid var(--line)}
+      .btn svg{width:19px; height:19px; flex:none}
+      .pista{color:var(--muted); font-size:.92rem; margin:10px 0 0; font-weight:300}
+
+      section{margin-top:60px}
+      h2{font-family:"Marcellus",serif; font-weight:400; text-align:center; font-size:clamp(1.7rem,5.5vw,2.3rem); margin:0 0 8px}
+      .sub{text-align:center; color:var(--muted); font-weight:300; margin:0 auto 26px; max-width:520px; line-height:1.6}
+
+      .deseos{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; max-width:720px; margin:0 auto}
+      .deseo{background:none; border:none; padding:0; perspective:700px; min-height:190px}
+      .deseo .cara{display:block; position:relative; width:100%; height:100%; min-height:190px; transform-style:preserve-3d; transition:transform .6s cubic-bezier(.4,.1,.2,1)}
+      .deseo[aria-pressed="true"] .cara{transform:rotateY(180deg)}
+      .lado{
+        position:absolute; inset:0; border-radius:18px; padding:20px 14px;
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+        backface-visibility:hidden; -webkit-backface-visibility:hidden; text-align:center;
+      }
+      .frente{background:var(--panel); border:1px solid var(--line)}
+      .frente svg{width:38px; height:38px; stroke:var(--gold); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
+      .frente strong{font-family:"Marcellus",serif; font-weight:400; font-size:1.3rem; letter-spacing:.04em}
+      .frente small{color:var(--muted); font-weight:300; font-size:.82rem}
+      .dorso{
+        transform:rotateY(180deg); color:#2a1f05; line-height:1.55; font-size:.98rem;
+        background:linear-gradient(165deg,var(--gold-2),var(--gold) 70%,#d9ae55); border:1px solid var(--gold-2);
+      }
+
+      footer{text-align:center; margin-top:68px; color:var(--muted); font-weight:300; line-height:1.7}
+      footer .grande{font-family:"Marcellus",serif; font-size:1.5rem; color:var(--ink); display:block; margin-bottom:6px}
+
+      .personalizar{margin-top:42px; text-align:center}
+      .personalizar > button{background:none; border:none; color:var(--muted); font-size:.88rem; font-weight:300; text-decoration:underline; text-underline-offset:4px; padding:10px 16px}
+      .panel{display:none; max-width:520px; margin:14px auto 0; text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px}
+      .panel.abierto{display:block}
+      .panel label{display:block; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin:0 0 7px}
+      .panel input,.panel textarea{width:100%; background:rgba(0,0,0,.28); border:1px solid var(--line); border-radius:10px; color:var(--ink); font-family:inherit; font-size:1rem; padding:11px 13px; margin-bottom:16px}
+      .panel textarea{min-height:84px; resize:vertical; line-height:1.5}
+
+      @media (max-width:560px){
+        .moon{width:38px; height:38px; top:16px; left:16px}
+        .hero{padding-top:64px}
+        .deseos{grid-template-columns:1fr; max-width:340px}
+        .deseo,.deseo .cara{min-height:150px}
+        .fecha::before,.fecha::after{width:16px; margin:0 8px}
+        section{margin-top:50px}
+        #btnSound{padding:9px 13px; font-size:.86rem}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        .deseo .cara,.btn{transition:none}
+        .light,.star{animation:none}
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="moon" aria-hidden="true"></div>
+
+    <button id="btnSound" type="button" aria-pressed="false" aria-label="Activar el villancico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6.5 9H3v6h3.5L11 19Z" fill="currentColor" stroke="none"/>
+        <path class="waves" d="M14.5 9.5a4 4 0 0 1 0 5M17 7a7.5 7.5 0 0 1 0 10"/>
+        <path class="slash" d="m15 9.5 5 5m0-5-5 5"/>
+      </svg>
+      <span id="soundLabel">Sonido</span>
+    </button>
+
+    <main>
+      <header class="hero" id="hero">
+        <p class="fecha" id="fecha">25 de diciembre</p>
+        <h1>¡Feliz <span class="navidad">Navidad!</span></h1>
+        <p class="mensaje" id="mensaje">Que esta Navidad te traiga la casa llena de risas, la mesa llena de los tuyos y el corazón tranquilo. Gracias por estar un año más.</p>
+        <p class="firma">— <span id="firma">Cristian</span></p>
+
+        <div class="tree-wrap">
+          <svg class="tree" id="treeSvg" viewBox="0 0 520 470" role="img" aria-label="Árbol de Navidad con luces de colores, una estrella dorada y regalos al pie. Tócalo para verlo brillar.">
+            <!-- estrella -->
+            <g class="star">
+              <circle cx="260" cy="62" r="34" fill="rgba(247,221,154,.18)"/>
+              <path d="M260 26l9.5 24.5L296 52l-20.5 16.5L282 94l-22-14.5L238 94l6.5-25.5L224 52l26.5-1.5Z" fill="#f7dd9a" stroke="#e8c476" stroke-width="2" stroke-linejoin="round"/>
+            </g>
+            <!-- árbol -->
+            <path d="M260 78 L330 190 H292 L362 292 H318 L392 398 H128 L202 292 H158 L228 190 H190 Z" fill="#14532d"/>
+            <path d="M260 78 L330 190 H292 L362 292 H318 L392 398 H260 Z" fill="#0f4225" opacity=".65"/>
+            <rect x="244" y="398" width="32" height="34" rx="4" fill="#6b4423"/>
+            <!-- guirnaldas -->
+            <path d="M205 168 Q260 196 315 168" fill="none" stroke="#e8c476" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            <path d="M178 262 Q260 300 342 262" fill="none" stroke="#e8c476" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            <path d="M152 362 Q260 404 368 362" fill="none" stroke="#e8c476" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            <!-- luces y bolas (las genera el script para que parpadeen) -->
+            <g id="lights"></g>
+            <!-- nieve al pie -->
+            <ellipse cx="260" cy="442" rx="215" ry="24" fill="#eef4ee"/>
+            <ellipse cx="150" cy="436" rx="90" ry="16" fill="#ffffff"/>
+            <ellipse cx="378" cy="436" rx="90" ry="16" fill="#ffffff"/>
+            <!-- regalos -->
+            <g>
+              <rect x="150" y="402" width="56" height="40" rx="4" fill="#c93b3b"/>
+              <rect x="144" y="392" width="68" height="14" rx="4" fill="#a92e2e"/>
+              <rect x="172" y="392" width="12" height="50" fill="#f7dd9a"/>
+            </g>
+            <g>
+              <rect x="316" y="406" width="50" height="36" rx="4" fill="#1d6f8e"/>
+              <rect x="311" y="397" width="60" height="13" rx="4" fill="#175a74"/>
+              <rect x="335" y="397" width="11" height="45" fill="#f7dd9a"/>
+            </g>
+            <g>
+              <rect x="232" y="416" width="44" height="30" rx="4" fill="#7a4fa3"/>
+              <rect x="228" y="408" width="52" height="12" rx="4" fill="#653f89"/>
+              <rect x="248" y="408" width="10" height="38" fill="#f7dd9a"/>
+            </g>
+          </svg>
+        </div>
+        <p id="wishToast" aria-live="polite"></p>
+
+        <div class="acciones">
+          <button class="btn btn-gold" id="btnMusic" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>
+            <span id="musicLabel">Escuchar el villancico</span>
+          </button>
+          <button class="btn btn-ghost" id="btnSnow" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5"/></svg>
+            Que nieve más
+          </button>
+        </div>
+        <p class="pista">Toca el árbol para encender un deseo. Y sube el volumen, que suena el villancico.</p>
+      </header>
+
+      <section aria-labelledby="tituloDeseos">
+        <h2 id="tituloDeseos">Tres deseos para ti</h2>
+        <p class="sub">Toca cada tarjeta para descubrirlos, como quien abre un regalo.</p>
+        <div class="deseos">
+          <button class="deseo" type="button" aria-pressed="false" aria-label="Deseo de salud, toca para verlo">
+            <span class="cara">
+              <span class="lado frente">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9Z"/></svg>
+                <strong>Salud</strong><small>Toca para abrir</small>
+              </span>
+              <span class="lado dorso">Salud de la buena para ti y los tuyos, de la que se nota en la risa y en las ganas de celebrar.</span>
+            </span>
+          </button>
+          <button class="deseo" type="button" aria-pressed="false" aria-label="Deseo de familia, toca para verlo">
+            <span class="cara">
+              <span class="lado frente">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg>
+                <strong>Familia</strong><small>Toca para abrir</small>
+              </span>
+              <span class="lado dorso">Tiempo con los tuyos sin prisas: sobremesas largas, abrazos de los que aprietan y ninguna silla vacía en el corazón.</span>
+            </span>
+          </button>
+          <button class="deseo" type="button" aria-pressed="false" aria-label="Deseo de alegría, toca para verlo">
+            <span class="cara">
+              <span class="lado frente">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.8Z"/></svg>
+                <strong>Alegría</strong><small>Toca para abrir</small>
+              </span>
+              <span class="lado dorso">Alegría de la que contagia: que el año que viene te encuentre riendo más de lo que esperabas.</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <footer>
+        <span class="grande">¡Feliz Navidad y próspero Año Nuevo!</span>
+        <span>Que la estrella de esta noche te acompañe<br />mucho después de guardar el árbol.</span>
+      </footer>
+
+      <div class="personalizar">
+        <button type="button" id="btnPersonalizar" aria-expanded="false">Personalizar la tarjeta</button>
+        <div class="panel" id="panel">
+          <label for="inFirma">Tu nombre</label>
+          <input id="inFirma" type="text" value="Cristian" maxlength="40" autocomplete="off" />
+          <label for="inMensaje">Tu mensaje</label>
+          <textarea id="inMensaje" maxlength="280">Que esta Navidad te traiga la casa llena de risas, la mesa llena de los tuyos y el corazón tranquilo. Gracias por estar un año más.</textarea>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      (function(){
+        "use strict";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* Fecha según el día en que se abre */
+        var now = new Date();
+        var fechaEl = document.getElementById("fecha");
+        if (now.getMonth() === 11 && now.getDate() === 24) fechaEl.textContent = "Nochebuena · 24 de diciembre";
+        else if (now.getMonth() === 11 && now.getDate() === 25) fechaEl.textContent = "25 de diciembre";
+        else if (now.getMonth() === 11 && now.getDate() === 26) fechaEl.textContent = "26 de diciembre";
+        else fechaEl.textContent = "Navidad";
+
+        /* ---------- Luces del árbol ---------- */
+        var LIGHT_COLORS = ["#ff6b6b","#ffd166","#8fd0ff","#b8f0a0","#ff9ff3","#ffffff"];
+        var SPOTS = [
+          [260,118],[232,150],[288,150],[214,182],[260,178],[306,182],
+          [196,222],[244,216],[288,224],[326,218],[178,262],[228,258],
+          [272,266],[318,256],[348,266],[162,308],[214,302],[260,312],
+          [308,302],[356,310],[146,356],[200,350],[252,360],[306,350],
+          [368,356],[180,388],[238,384],[296,388],[344,384]
+        ];
+        var lightsG = document.getElementById("lights");
+        var svgNS = "http://www.w3.org/2000/svg";
+        SPOTS.forEach(function(p, i){
+          var halo = document.createElementNS(svgNS, "circle");
+          halo.setAttribute("cx", p[0]); halo.setAttribute("cy", p[1]);
+          halo.setAttribute("r", 13);
+          halo.setAttribute("fill", LIGHT_COLORS[i % LIGHT_COLORS.length]);
+          halo.setAttribute("opacity", ".22");
+          halo.setAttribute("class", "light");
+          halo.style.animationDelay = (i * .17 % 1.6) + "s";
+          lightsG.appendChild(halo);
+          var bulb = document.createElementNS(svgNS, "circle");
+          bulb.setAttribute("cx", p[0]); bulb.setAttribute("cy", p[1]);
+          bulb.setAttribute("r", i % 4 === 0 ? 7 : 5.2);
+          bulb.setAttribute("fill", LIGHT_COLORS[i % LIGHT_COLORS.length]);
+          bulb.setAttribute("class", "light");
+          bulb.style.animationDelay = (i * .17 % 1.6) + "s";
+          lightsG.appendChild(bulb);
+        });
+
+        /* ---------- Audio: villancico sintetizado (Jingle Bells) ---------- */
+        var audio = null, master = null, playing = false, musicTimer = null, nextNoteTime = 0, noteIndex = 0;
+        function ensureAudio(){
+          if (!audio){
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC){
+              audio = new AC();
+              master = audio.createGain();
+              master.gain.value = .9;
+              master.connect(audio.destination);
+            }
+          }
+          if (audio && audio.state === "suspended") audio.resume();
+          return audio;
+        }
+        function midiHz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+        /* Melodía: [nota MIDI, duración en tiempos]. 0 = silencio. */
+        var E = 64, F = 65, G = 67, C = 60, D = 62;
+        var MELODY = [
+          [E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1],[D,1],[E,4],
+          [F,1],[F,1],[F,1],[F,1],[F,1],[E,1],[E,1],[E,1],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2],
+          [E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1],[D,1],[E,4],
+          [F,1],[F,1],[F,1],[F,1],[F,1],[E,1],[E,1],[E,1],[G,1],[G,1],[F,1],[D,1],[C,4],[0,2]
+        ];
+        var BEAT = .4;
+        function playNote(midi, t, dur){
+          var osc = audio.createOscillator(), g = audio.createGain();
+          osc.type = "triangle"; osc.frequency.value = midiHz(midi);
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(.22, t + .02);
+          g.gain.setValueAtTime(.22, t + Math.max(dur - .08, .03));
+          g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+          osc.connect(g); g.connect(master);
+          osc.start(t); osc.stop(t + dur + .05);
+          /* campanita encima */
+          var bellOsc = audio.createOscillator(), bg = audio.createGain();
+          bellOsc.type = "sine"; bellOsc.frequency.value = midiHz(midi + 12);
+          bg.gain.setValueAtTime(.07, t);
+          bg.gain.exponentialRampToValueAtTime(.0001, t + Math.min(dur, .9));
+          bellOsc.connect(bg); bg.connect(master);
+          bellOsc.start(t); bellOsc.stop(t + 1);
+          /* bajo suave en do mayor */
+          var bass = audio.createOscillator(), bsg = audio.createGain();
+          bass.type = "sine"; bass.frequency.value = midiHz(midi - 24);
+          bsg.gain.setValueAtTime(.06, t);
+          bsg.gain.exponentialRampToValueAtTime(.0001, t + Math.min(dur, .8));
+          bass.connect(bsg); bsg.connect(master);
+          bass.start(t); bass.stop(t + .9);
+        }
+        function scheduler(){
+          while (nextNoteTime < audio.currentTime + .35){
+            var item = MELODY[noteIndex];
+            if (item[0] > 0) playNote(item[0], nextNoteTime, item[1] * BEAT * .96);
+            nextNoteTime += item[1] * BEAT;
+            noteIndex = (noteIndex + 1) % MELODY.length;
+          }
+        }
+        var btnMusic = document.getElementById("btnMusic");
+        var musicLabel = document.getElementById("musicLabel");
+        var btnSound = document.getElementById("btnSound");
+        var soundLabel = document.getElementById("soundLabel");
+        function setPlayingUI(){
+          musicLabel.textContent = playing ? "Parar el villancico" : "Escuchar el villancico";
+          btnSound.classList.toggle("on", playing);
+          btnSound.setAttribute("aria-pressed", String(playing));
+          btnSound.setAttribute("aria-label", playing ? "Silenciar el villancico" : "Activar el villancico");
+          soundLabel.textContent = playing ? "Silenciar" : "Sonido";
+        }
+        function toggleMusic(){
+          if (!ensureAudio()) return;
+          if (playing){
+            playing = false;
+            clearInterval(musicTimer); musicTimer = null;
+            if (master) master.gain.setTargetAtTime(0, audio.currentTime, .05);
+          } else {
+            playing = true;
+            if (master) master.gain.setTargetAtTime(.9, audio.currentTime, .05);
+            noteIndex = 0;
+            nextNoteTime = audio.currentTime + .08;
+            scheduler();
+            musicTimer = setInterval(scheduler, 120);
+            snowBurst();
+          }
+          setPlayingUI();
+        }
+        btnMusic.addEventListener("click", toggleMusic);
+        btnSound.addEventListener("click", toggleMusic);
+
+        function chime(step){
+          if (!ensureAudio()) return;
+          var scale = [72, 74, 76, 79, 81, 84, 86, 88];
+          var t = audio.currentTime;
+          var osc = audio.createOscillator(), g = audio.createGain();
+          osc.type = "sine"; osc.frequency.value = midiHz(scale[step % scale.length]);
+          g.gain.setValueAtTime(.16, t);
+          g.gain.exponentialRampToValueAtTime(.0001, t + 1.1);
+          osc.connect(g); g.connect(master || audio.destination);
+          osc.start(t); osc.stop(t + 1.2);
+        }
+        function pop(){
+          if (!ensureAudio()) return;
+          var t = audio.currentTime;
+          var osc = audio.createOscillator(), g = audio.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, t);
+          osc.frequency.exponentialRampToValueAtTime(180, t + .12);
+          g.gain.setValueAtTime(.14, t);
+          g.gain.exponentialRampToValueAtTime(.0001, t + .14);
+          osc.connect(g); g.connect(master || audio.destination);
+          osc.start(t); osc.stop(t + .15);
+        }
+
+        /* ---------- Nieve ---------- */
+        var canvas = document.getElementById("snow");
+        var ctx = canvas.getContext("2d");
+        var W = 0, H = 0, flakes = [], sparks = [];
+        function makeFlake(anywhere){
+          return {
+            x: Math.random() * W,
+            y: anywhere ? Math.random() * H : -8,
+            r: .8 + Math.random() * 2.6,
+            vy: .5 + Math.random() * 1.3,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: .008 + Math.random() * .02,
+            alpha: .45 + Math.random() * .55
+          };
+        }
+        function resize(){
+          W = canvas.width = window.innerWidth;
+          H = canvas.height = window.innerHeight;
+          var target = reduced ? 40 : Math.min(190, Math.floor(W * H / 6500));
+          while (flakes.length < target) flakes.push(makeFlake(true));
+          flakes.length = Math.min(flakes.length, target + 220);
+        }
+        resize(); window.addEventListener("resize", resize);
+        function snowBurst(){
+          var n = reduced ? 25 : 110;
+          for (var i = 0; i < n; i++) flakes.push(makeFlake(false));
+          confettiBurst();
+        }
+        var CONFETTI = ["#f7dd9a","#e8c476","#ff8fa3","#8fd0ff","#b8f0a0","#ffffff"];
+        var confetti = [];
+        function confettiBurst(){
+          var n = reduced ? 30 : 130;
+          for (var i = 0; i < n; i++){
+            confetti.push({
+              x: Math.random() * W, y: -20 - Math.random() * H * .3,
+              w: 5 + Math.random() * 6, h: 8 + Math.random() * 8,
+              vy: 1.6 + Math.random() * 2.4, sway: Math.random() * Math.PI * 2,
+              rot: Math.random() * Math.PI, vr: (Math.random() - .5) * .22,
+              color: CONFETTI[Math.floor(Math.random() * CONFETTI.length)]
+            });
+          }
+        }
+        function sparkle(x, y){
+          var n = reduced ? 8 : 26;
+          for (var i = 0; i < n; i++){
+            var a = Math.random() * Math.PI * 2;
+            var sp = Math.pow(Math.random(), .5) * 3.6 + .5;
+            sparks.push({
+              x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - .6,
+              life: 1, decay: .014 + Math.random() * .02,
+              color: CONFETTI[Math.floor(Math.random() * CONFETTI.length)],
+              size: Math.random() * 2.2 + 1
+            });
+          }
+        }
+        function draw(){
+          ctx.clearRect(0, 0, W, H);
+          flakes = flakes.filter(function(f){
+            f.y += f.vy; f.sway += f.swaySpeed;
+            f.x += Math.sin(f.sway) * .7;
+            if (f.y > H + 10){
+              if (flakes.length > 230) return false;
+              f.y = -8; f.x = Math.random() * W;
+            }
+            ctx.globalAlpha = f.alpha;
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+            return true;
+          });
+          ctx.globalAlpha = 1;
+          sparks = sparks.filter(function(s){
+            s.x += s.vx; s.y += s.vy;
+            s.vx *= .97; s.vy = s.vy * .97 + .03;
+            s.life -= s.decay;
+            if (s.life <= 0) return false;
+            ctx.globalAlpha = Math.max(s.life, 0);
+            ctx.fillStyle = s.color;
+            ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); ctx.fill();
+            return true;
+          });
+          ctx.globalAlpha = 1;
+          confetti = confetti.filter(function(c){
+            c.y += c.vy; c.sway += .05; c.rot += c.vr;
+            c.x += Math.sin(c.sway) * 1.4;
+            if (c.y > H + 24) return false;
+            ctx.save();
+            ctx.translate(c.x, c.y); ctx.rotate(c.rot);
+            ctx.fillStyle = c.color;
+            ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+            ctx.restore();
+            return true;
+          });
+          requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+        document.getElementById("btnSnow").addEventListener("click", function(){
+          ensureAudio(); snowBurst(); chime(5);
+        });
+
+        /* ---------- Tocar el árbol: un deseo cada vez ---------- */
+        var WISHES = [
+          "Que nunca te falte quien te abrace fuerte.",
+          "Salud para ti y para los tuyos, todo el año.",
+          "Una mesa llena y el corazón tranquilo.",
+          "Risas de las que duelen la barriga.",
+          "Que el año que viene te trate bonito.",
+          "Tiempo sin prisas con la gente que quieres.",
+          "Una buena noticia cuando menos la esperes.",
+          "Que esta Navidad sea solo el principio."
+        ];
+        var wishIndex = 0, chimeStep = 0;
+        var toast = document.getElementById("wishToast");
+        document.getElementById("treeSvg").addEventListener("click", function(e){
+          ensureAudio();
+          toast.textContent = WISHES[wishIndex % WISHES.length];
+          wishIndex++;
+          chime(chimeStep++);
+          sparkle(e.clientX, e.clientY);
+          if (wishIndex % WISHES.length === 0) confettiBurst();
+        });
+
+        /* ---------- Deseos ---------- */
+        document.querySelectorAll(".deseo").forEach(function(card){
+          card.addEventListener("click", function(){
+            var open = card.getAttribute("aria-pressed") === "true";
+            card.setAttribute("aria-pressed", String(!open));
+            if (!open){ pop(); }
+          });
+        });
+
+        /* ---------- Personalizar ---------- */
+        var panel = document.getElementById("panel");
+        var btnPers = document.getElementById("btnPersonalizar");
+        btnPers.addEventListener("click", function(){
+          var open = panel.classList.toggle("abierto");
+          btnPers.setAttribute("aria-expanded", String(open));
+        });
+        document.getElementById("inFirma").addEventListener("input", function(e){
+          document.getElementById("firma").textContent = e.target.value.trim() || "Cristian";
+        });
+        document.getElementById("inMensaje").addEventListener("input", function(e){
+          document.getElementById("mensaje").textContent = e.target.value.trim();
+        });
+      })();
+    </script>
+  </body>
+</html>
