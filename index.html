@@ -1,19 +1,1895 @@
 <!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🎆 Tengo una tarjeta para ti — Familia Lenis Gómez</title>
-<meta name="description" content="Pulsa para abrir tu tarjeta de Fin de Año, pedir un deseo y dejarla abierta hasta las doce.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="🎆 Tengo una tarjeta para ti — Familia Lenis Gómez">
-<meta property="og:description" content="Pulsa para abrir tu tarjeta de Fin de Año, pedir un deseo y dejarla abierta hasta las doce.">
-<meta property="og:image" content="https://mascris79-beep.github.io/tarjeta-navidad/preview.jpg">
-<meta property="og:url" content="https://mascris79-beep.github.io/tarjeta-navidad/">
-<meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0; url=https://muse.ai/s/tarjeta-fin-de-ano-con-deseos-vxq7f8gkxzq8x0/vO2SJCTLG8zvAZO5lu2-uKgBMauQ2XtZyq0qNRn4s7I">
-<script>location.replace("https://muse.ai/s/tarjeta-fin-de-ano-con-deseos-vxq7f8gkxzq8x0/vO2SJCTLG8zvAZO5lu2-uKgBMauQ2XtZyq0qNRn4s7I");</script>
-<style>body{background:#0b1026;color:#f5d67b;font-family:Georgia,serif;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px}a{color:#f5d67b}</style>
-</head>
-<body><p>Abriendo tu tarjeta de Fin de Año…<br><a href="https://muse.ai/s/tarjeta-fin-de-ano-con-deseos-vxq7f8gkxzq8x0/vO2SJCTLG8zvAZO5lu2-uKgBMauQ2XtZyq0qNRn4s7I">Pulsa aquí si no se abre sola</a></p></body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>🎆 Tengo una tarjeta para ti — Familia Lenis Gómez</title>
+    <meta name="description" content="Una tarjeta de Fin de Año con cuenta atrás, campanadas, cohetes y un deseo para ti. Déjala abierta, a las doce pasa algo." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="🎆 Tengo una tarjeta para ti — Familia Lenis Gómez" />
+    <meta property="og:description" content="Cuenta atrás, las 12 uvas, campanadas y cohetes. Deja tu deseo y espera a medianoche." />
+    <meta property="og:image" content="preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="🎆 Tengo una tarjeta para ti — Familia Lenis Gómez" />
+    <meta name="twitter:description" content="Cuenta atrás, las 12 uvas, campanadas y cohetes. Deja tu deseo y espera a medianoche." />
+    <meta name="twitter:image" content="preview.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#070b1e; --bg2:#0d1330; --ink:#f5efe0; --muted:#a9b2cf;
+        --gold:#e8c476; --gold-2:#f7dd9a; --gold-deep:#b98f3e;
+        --panel:rgba(255,255,255,.045); --line:rgba(232,196,118,.28);
+        --grape:#93d165; --grape-deep:#5da23c;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; color:var(--ink); font-family:"Jost",system-ui,sans-serif;
+        background:linear-gradient(180deg,#05081a 0%,var(--bg) 34%,var(--bg2) 78%,#11173a 100%);
+        min-height:100vh; overflow-x:hidden;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      #sky{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1}
+      .moon{
+        position:fixed; top:34px; right:max(22px,6vw); width:58px; height:58px; border-radius:50%;
+        background:radial-gradient(circle at 36% 34%,#fffbe9,#f3dfae 62%,#dec27e);
+        box-shadow:0 0 44px 10px rgba(247,221,154,.28); z-index:0; pointer-events:none;
+      }
+      main{position:relative; z-index:2; max-width:880px; margin:0 auto; padding:0 20px 56px}
+      button{font-family:inherit; cursor:pointer; min-height:44px}
+      button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold-2); outline-offset:3px}
+
+      /* ---------- Hero ---------- */
+      .hero{text-align:center; padding:26px 0 0; position:relative}
+      .fecha{
+        letter-spacing:.42em; text-transform:uppercase; font-size:.78rem; color:var(--gold);
+        margin:0 0 20px; text-indent:.42em;
+      }
+      .fecha::before,.fecha::after{content:""; display:inline-block; vertical-align:middle; width:34px; height:1px; background:var(--line); margin:0 14px}
+      h1{
+        font-family:"Marcellus",serif; font-weight:400; margin:0;
+        font-size:clamp(2.6rem,9vw,4.6rem); line-height:1.08; letter-spacing:.01em;
+      }
+      .year{
+        display:block; font-size:clamp(4.6rem,19vw,9.5rem); line-height:1.02; letter-spacing:.06em;
+        color:var(--gold-2); text-shadow:0 0 34px rgba(232,196,118,.35);
+      }
+      .mensaje{
+        max-width:560px; margin:22px auto 0; font-size:1.14rem; font-weight:300;
+        line-height:1.65; color:#e6e0cf;
+      }
+      .firma-wrap{margin:20px 0 0}
+      .con-carino{display:block; font-size:.82rem; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); text-indent:.3em; margin-bottom:2px}
+      .firma{
+        display:block; font-family:"Great Vibes",cursive; font-weight:400;
+        font-size:clamp(2.7rem,9vw,4rem); line-height:1.2; color:var(--gold-2);
+        text-shadow:0 0 26px rgba(232,196,118,.4),0 2px 10px rgba(0,0,0,.45);
+      }
+      .firma::after{
+        content:""; display:block; width:180px; height:1px; margin:6px auto 0;
+        background:linear-gradient(90deg,transparent,var(--gold),transparent);
+      }
+      .acciones{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:34px 0 8px}
+      .btn{
+        border-radius:999px; padding:13px 26px; font-size:1rem; font-weight:500; letter-spacing:.02em;
+        display:inline-flex; align-items:center; gap:10px; transition:transform .15s ease,background .15s ease;
+      }
+      .btn:active{transform:scale(.97)}
+      .btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#2a1f05; border:1px solid var(--gold-2)}
+      .btn-ghost{background:rgba(255,255,255,.04); color:var(--ink); border:1px solid var(--line)}
+      .btn svg{width:19px; height:19px; flex:none}
+      .pista{color:var(--muted); font-size:.9rem; margin:10px 0 0; font-weight:300}
+      [hidden]{display:none !important}
+      .aperturas{margin-top:18px}
+      /* ---------- Formulario: Deja tu deseo ---------- */
+      .formulario{margin-top:48px}
+      .form-caja{
+        max-width:560px; margin:0 auto; padding:28px 24px 24px; text-align:left;
+        background:var(--panel); border:1px solid var(--line); border-radius:22px;
+        backdrop-filter:blur(3px);
+      }
+      .form-caja h2{margin-bottom:6px}
+      .form-caja .sub{margin-bottom:20px}
+      .campo{margin-bottom:16px}
+      .campo label{display:block; font-size:.92rem; letter-spacing:.06em; color:var(--gold-2); margin-bottom:7px}
+      .campo input,.campo textarea{
+        width:100%; font-family:inherit; font-size:16px; color:var(--ink);
+        background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:14px;
+        padding:13px 15px; line-height:1.45; resize:vertical;
+      }
+      .campo input::placeholder,.campo textarea::placeholder{color:var(--muted)}
+      .cuenta-chars{display:block; text-align:right; color:var(--muted); font-size:.8rem; margin-top:5px; font-variant-numeric:tabular-nums}
+      .form-aviso{color:var(--muted); font-weight:300; font-size:.93rem; line-height:1.55; margin:4px 0 18px}
+      .form-aviso b{color:var(--gold-2); font-weight:500}
+      .form-caja .btn{width:100%; justify-content:center}
+      .form-msg{min-height:1.6em; margin:14px 0 0; text-align:center; color:#e6e0cf; font-weight:300; line-height:1.55}
+      /* ---------- Deseos ya revelados (lista) ---------- */
+      .revelados-lista{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; max-width:760px; margin:0 auto}
+      .revelado-card{
+        background:linear-gradient(165deg,#fbeec3,var(--gold-2) 45%,var(--gold)); color:#2a1f05;
+        border:1px solid #fff3cf; border-radius:18px; padding:20px 18px; text-align:center;
+        box-shadow:0 10px 28px rgba(0,0,0,.35);
+      }
+      .revelado-card .r-nombre{font-family:"Great Vibes",cursive; font-size:2rem; line-height:1.15; color:#6d4c10; display:block; overflow-wrap:anywhere}
+      .revelado-card .r-texto{display:block; margin-top:6px; line-height:1.55; overflow-wrap:anywhere}
+      /* ---------- Luz del deseo guardado y revelación ---------- */
+      .luz-overlay{
+        position:fixed; inset:0; z-index:20; display:flex; flex-direction:column;
+        align-items:center; justify-content:center; text-align:center; overflow:hidden;
+        padding:64px 20px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        background:radial-gradient(ellipse at 50% 42%,rgba(29,35,74,.96),rgba(5,8,26,.985) 78%);
+      }
+      .luz-cerrar{
+        position:absolute; right:18px; top:calc(14px + env(safe-area-inset-top,0px)); z-index:3;
+        background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:999px;
+        color:var(--ink); font-size:.92rem; padding:9px 18px;
+      }
+      .luz-escena{position:relative; display:flex; align-items:center; justify-content:center; width:min(86vw,440px); aspect-ratio:1}
+      .luz-rayos{
+        position:absolute; inset:-32%; border-radius:50%; pointer-events:none;
+        background:repeating-conic-gradient(from 0deg,rgba(247,221,154,.34) 0deg 5deg,transparent 5deg 16deg);
+        -webkit-mask-image:radial-gradient(circle,transparent 30%,#000 46%,transparent 72%);
+        mask-image:radial-gradient(circle,transparent 30%,#000 46%,transparent 72%);
+        animation:giraRayos 26s linear infinite;
+      }
+      @keyframes giraRayos{to{transform:rotate(360deg)}}
+      .luz-orbe{
+        position:relative; width:100%; height:100%; border-radius:50%;
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+        padding:12% 13%; color:#2a1f05;
+        background:radial-gradient(circle at 50% 38%,#fffdf2,#fbeec3 34%,var(--gold-2) 62%,var(--gold) 86%,#cfa14e);
+        box-shadow:0 0 70px 18px rgba(247,221,154,.55),0 0 160px 50px rgba(232,196,118,.28);
+        transform:scale(.04); opacity:0;
+        transition:transform 1s cubic-bezier(.2,.9,.3,1.15),opacity .7s ease;
+      }
+      .luz-overlay.abierta .luz-orbe{transform:scale(1); opacity:1}
+      .luz-overlay.cerrando .luz-orbe{transform:scale(.03); opacity:.9; transition:transform 1.15s cubic-bezier(.5,0,.8,.4),opacity 1.15s ease}
+      .luz-contenido{transition:opacity .45s ease; max-width:100%}
+      .luz-overlay.cerrando .luz-contenido{opacity:0}
+      .luz-kicker{margin:0; letter-spacing:.3em; text-indent:.3em; text-transform:uppercase; font-size:.78rem; color:#8a6420}
+      .luz-nombre{font-family:"Great Vibes",cursive; font-size:clamp(2.3rem,9vw,3.4rem); line-height:1.12; color:#6d4c10; margin:2px 0; overflow-wrap:anywhere}
+      .luz-texto{margin:0; font-size:clamp(1.05rem,4.6vw,1.3rem); line-height:1.5; overflow-wrap:anywhere}
+      .luz-final{max-width:520px; animation:entraFeliz .9s cubic-bezier(.2,.9,.3,1.15) both}
+      .luz-final h2{font-size:clamp(2.2rem,9vw,3.4rem); color:var(--gold-2)}
+      .luz-final p{color:#e6e0cf; font-weight:300; font-size:1.12rem; line-height:1.6}
+      .luz-puntito{
+        width:12px; height:12px; border-radius:50%; margin:0 auto 26px;
+        background:#fffbe9; box-shadow:0 0 22px 8px rgba(247,221,154,.85),0 0 60px 24px rgba(232,196,118,.4);
+        animation:pulsaPuntito 2.2s ease-in-out infinite;
+      }
+      @keyframes pulsaPuntito{50%{transform:scale(1.35); box-shadow:0 0 30px 12px rgba(247,221,154,.95),0 0 80px 32px rgba(232,196,118,.5)}}
+      .rev-escena{width:min(88vw,480px)}
+      .rev-orbe{transform:scale(.92); opacity:0; filter:blur(2px); transition:transform .55s ease,opacity .55s ease,filter .55s ease}
+      .luz-overlay .rev-orbe.visible{transform:scale(1); opacity:1; filter:blur(0)}
+      .rev-cumplido{font-family:"Marcellus",serif; font-size:clamp(1.5rem,6.5vw,2.1rem); color:#6d4c10; margin:0}
+      .rev-cuenta{margin:22px 0 0; color:var(--muted); letter-spacing:.18em; text-transform:uppercase; font-size:.8rem}
+      .destello{position:absolute; border-radius:50%; background:#fffbe9; pointer-events:none; animation:destella 2.4s ease-in-out infinite}
+      @keyframes destella{0%,100%{opacity:.15; transform:scale(.6)}50%{opacity:1; transform:scale(1.5)}}
+      .feliz-titulo .letra,.feliz-year .letra{
+        display:inline-block; opacity:0; transform:translateY(26px) rotate(-4deg) scale(.8);
+        animation:entraLetra .75s cubic-bezier(.2,.9,.3,1.25) both;
+      }
+      @keyframes entraLetra{to{opacity:1; transform:none}}
+      .pill{
+        display:inline-block; margin:26px 0 0; padding:11px 22px; border-radius:999px;
+        border:1px solid var(--gold); color:var(--gold-2); font-size:1.02rem; letter-spacing:.03em;
+        background:rgba(232,196,118,.08);
+      }
+      .pill[hidden]{display:none}
+      .cuenta-label{margin:30px 0 12px; color:var(--muted); font-weight:300; letter-spacing:.14em; text-transform:uppercase; font-size:.78rem}
+
+      .skyline{display:block; width:100%; max-width:760px; margin:26px auto 0; opacity:.95}
+
+      /* ---------- Cuenta atrás ---------- */
+      section{margin-top:64px}
+      h2{
+        font-family:"Marcellus",serif; font-weight:400; text-align:center;
+        font-size:clamp(1.7rem,5.5vw,2.3rem); margin:0 0 8px;
+      }
+      .sub{text-align:center; color:var(--muted); font-weight:300; margin:0 auto 26px; max-width:520px; line-height:1.6}
+      .cuenta{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:640px; margin:0 auto}
+      .celda{
+        background:var(--panel); border:1px solid var(--line); border-radius:16px;
+        padding:18px 4px 13px; text-align:center; backdrop-filter:blur(3px);
+      }
+      .celda b{
+        display:block; font-family:"Marcellus",serif; font-weight:400;
+        font-size:clamp(1.9rem,7.5vw,3rem); color:var(--gold-2); font-variant-numeric:tabular-nums; line-height:1;
+      }
+      .celda span{display:block; margin-top:8px; font-size:.72rem; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); text-indent:.24em}
+      .espana{
+        max-width:640px; margin:12px auto 0; padding:13px 18px; border-radius:14px;
+        background:rgba(255,255,255,.03); border:1px solid rgba(169,178,207,.22);
+        display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 18px;
+      }
+      .espana .donde{font-size:.82rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+      .espana .donde b{color:var(--ink); font-weight:500}
+      .espana .reloj{
+        font-family:"Marcellus",serif; font-size:1.35rem; color:var(--ink);
+        font-variant-numeric:tabular-nums; letter-spacing:.06em;
+      }
+      .espana-nota{max-width:640px; margin:10px auto 0; color:var(--muted); font-weight:300; font-size:.95rem; line-height:1.55}
+      .espana-nota b{color:var(--gold-2); font-weight:500}
+
+      /* ---------- Uvas ---------- */
+      .racimo{max-width:560px; margin:0 auto; text-align:center}
+      .hoja{display:block; margin:0 auto -6px; width:120px}
+      .uvas{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; justify-items:center}
+      .uva{
+        width:min(64px,13.5vw); height:min(64px,13.5vw); min-height:44px; border-radius:50%;
+        border:1px solid rgba(255,255,255,.22); color:#17300c; font-weight:600; font-size:1rem;
+        background:radial-gradient(circle at 32% 28%,#d8f3b8,var(--grape) 55%,var(--grape-deep));
+        box-shadow:inset -4px -6px 10px rgba(30,80,20,.35),0 4px 12px rgba(0,0,0,.35);
+        transition:transform .18s ease,opacity .25s ease,filter .25s ease; padding:0;
+      }
+      .uva:active{transform:scale(.92)}
+      .uva.activa{
+        transform:scale(1.22); border-color:var(--gold-2);
+        box-shadow:0 0 0 3px rgba(247,221,154,.75),0 0 26px 6px rgba(247,221,154,.55);
+      }
+      .uva.comida{opacity:.28; filter:grayscale(.7); transform:scale(.8)}
+      .uva.perdida{opacity:.45; filter:grayscale(.9)}
+      .marcador{
+        min-height:1.7em; margin:22px 0 4px; font-size:1.12rem; color:var(--gold-2);
+        font-family:"Marcellus",serif; letter-spacing:.03em;
+      }
+      .resultado{min-height:1.6em; color:#e6e0cf; font-weight:300; line-height:1.6; max-width:520px; margin:6px auto 18px}
+
+      /* ---------- Deseos ---------- */
+      .deseos{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; max-width:720px; margin:0 auto}
+      .deseo{background:none; border:none; padding:0; perspective:700px; min-height:190px}
+      .deseo .cara{
+        display:grid; position:relative; width:100%; height:100%; min-height:190px;
+        transform-style:preserve-3d; transition:transform .85s cubic-bezier(.34,1.3,.4,1);
+      }
+      .deseo[aria-pressed="true"] .cara{transform:rotateY(180deg) scale(1.03)}
+      .deseo[aria-pressed="true"]{filter:drop-shadow(0 14px 34px rgba(232,196,118,.35))}
+      .lado{
+        position:relative; grid-area:1/1; border-radius:18px; padding:20px 14px;
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+        backface-visibility:hidden; -webkit-backface-visibility:hidden; text-align:center;
+      }
+      .frente{background:var(--panel); border:1px solid var(--line)}
+      .frente svg{width:38px; height:38px; stroke:var(--gold); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
+      .frente strong{font-family:"Marcellus",serif; font-weight:400; font-size:1.3rem; letter-spacing:.04em}
+      .frente small{color:var(--muted); font-weight:300; font-size:.82rem}
+      .dorso{
+        transform:rotateY(180deg); color:#2a1f05; overflow:hidden;
+        background:
+          radial-gradient(circle at 50% -10%,rgba(255,255,255,.75),transparent 55%),
+          linear-gradient(165deg,#fbeec3,var(--gold-2) 42%,var(--gold) 78%,#cfa14e);
+        border:1px solid #fff3cf;
+        box-shadow:inset 0 0 0 5px rgba(255,251,233,.55),inset 0 0 0 6px rgba(185,143,62,.55),inset 0 -18px 34px rgba(146,104,28,.28);
+      }
+      .dorso::before{
+        content:"✦ ✦ ✦"; display:block; letter-spacing:.55em; text-indent:.55em;
+        font-size:.8rem; color:#8a6420;
+      }
+      .dorso::after{
+        content:""; position:absolute; inset:-40% -70%;
+        background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.65) 50%,transparent 58%);
+        transform:translateX(-70%) rotate(4deg); pointer-events:none;
+      }
+      .deseo[aria-pressed="true"] .dorso::after{animation:brillo 1.5s ease .35s both}
+      @keyframes brillo{to{transform:translateX(70%) rotate(4deg)}}
+      .dorso-titulo{
+        font-family:"Great Vibes",cursive; font-size:2.5rem; line-height:1.1; color:#6d4c10;
+        text-shadow:0 1px 0 rgba(255,255,255,.7);
+      }
+      .dorso-texto{font-weight:400; line-height:1.6; font-size:1rem; max-width:26ch}
+      .deseo[aria-pressed="true"] .dorso-titulo{animation:revela .8s cubic-bezier(.2,.9,.3,1.2) .28s both}
+      .deseo[aria-pressed="true"] .dorso-texto{animation:revela .9s ease .48s both}
+      .deseo[aria-pressed="true"] .dorso::before{animation:revela .7s ease .15s both}
+      @keyframes revela{
+        from{opacity:0; transform:translateY(16px) scale(.94); filter:blur(3px)}
+        to{opacity:1; transform:none; filter:none}
+      }
+
+      footer{text-align:center; margin-top:72px; color:var(--muted); font-weight:300; line-height:1.7}
+      footer .grande{font-family:"Marcellus",serif; font-size:1.5rem; color:var(--ink); display:block; margin-bottom:6px}
+
+      /* ---------- Contador de deseos ---------- */
+      .contador{margin-top:18px; text-align:center}
+      .contador-pill{
+        display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 14px;
+        padding:12px 22px; border-radius:999px; border:1px solid var(--line);
+        background:rgba(232,196,118,.07); color:var(--muted); font-weight:300; font-size:.98rem;
+      }
+      .contador-pill svg{width:18px; height:18px; stroke:var(--gold); fill:none; stroke-width:1.6; stroke-linejoin:round}
+      .contador-pill b{
+        font-family:"Marcellus",serif; font-weight:400; font-size:1.5rem; color:var(--gold-2);
+        font-variant-numeric:tabular-nums; display:inline-block; min-width:1.2em;
+      }
+      .contador-pill b.salta{animation:salta .45s ease}
+      @keyframes salta{40%{transform:scale(1.45) rotate(-4deg)}}
+      .parar-campanadas{
+        position:fixed; left:50%; transform:translateX(-50%); z-index:6;
+        bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        box-shadow:0 12px 34px rgba(0,0,0,.55);
+      }
+      .parar-campanadas[hidden]{display:none}
+
+      /* ---------- Secuencia de medianoche ---------- */
+      body.en-secuencia #sky{z-index:6}
+      #celebracion{
+        position:fixed; inset:0; z-index:5; display:flex; flex-direction:column;
+        align-items:center; justify-content:center; text-align:center;
+        padding:72px 22px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        background:radial-gradient(ellipse at 50% 38%,#0d1330,#05081a 78%);
+      }
+      #celebracion[hidden]{display:none}
+      .sec-cerrar{
+        position:absolute; right:18px; top:calc(14px + env(safe-area-inset-top,0px));
+        background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:999px;
+        color:var(--ink); font-size:.92rem; padding:9px 18px;
+      }
+      .sec-fase{
+        margin:0; letter-spacing:.3em; text-transform:uppercase; text-indent:.3em;
+        font-size:.82rem; color:var(--muted); min-height:1.4em;
+      }
+      .sec-numero{
+        font-family:"Marcellus",serif; line-height:1.05; color:var(--gold-2);
+        font-size:clamp(7.5rem,34vw,13rem); text-shadow:0 0 46px rgba(232,196,118,.45);
+        font-variant-numeric:tabular-nums;
+      }
+      .sec-numero.golpe{animation:golpe .85s ease both}
+      @keyframes golpe{
+        0%{transform:scale(1.45); opacity:0}
+        35%{opacity:1}
+        100%{transform:scale(1); opacity:1}
+      }
+      .sec-puntos{display:flex; flex-wrap:wrap; gap:9px; justify-content:center; margin:20px 0 0; max-width:340px}
+      .sec-puntos span{
+        width:13px; height:13px; border-radius:50%; border:1px solid rgba(232,196,118,.55);
+        transition:background .25s ease,box-shadow .25s ease;
+      }
+      .sec-puntos span.on{background:var(--gold-2); box-shadow:0 0 14px 3px rgba(247,221,154,.65)}
+      .sec-detalle{margin:16px 0 0; color:#e6e0cf; font-weight:300; font-size:1.05rem; min-height:1.6em}
+      .sec-parar{margin-top:30px; box-shadow:0 12px 34px rgba(0,0,0,.55)}
+      .sec-parar[hidden]{display:none}
+      .sec-feliz-in{animation:entraFeliz 1.1s cubic-bezier(.2,.9,.3,1.15) both}
+      @keyframes entraFeliz{
+        from{opacity:0; transform:translateY(28px) scale(.95)}
+        to{opacity:1; transform:none}
+      }
+      .feliz-titulo{
+        font-family:"Marcellus",serif; margin:0; line-height:1.1;
+        font-size:clamp(2.7rem,11vw,5.2rem);
+      }
+      .feliz-year{
+        font-family:"Marcellus",serif; margin:0; line-height:1.02; letter-spacing:.06em;
+        font-size:clamp(5rem,23vw,10rem); color:var(--gold-2);
+        text-shadow:0 0 40px rgba(232,196,118,.5);
+      }
+      .feliz-msg{max-width:540px; margin:18px auto 0; font-size:1.12rem; font-weight:300; line-height:1.65; color:#e6e0cf}
+      .sec-acciones{margin-top:34px}
+      .sec-acciones .btn[hidden]{display:none}
+
+      @media (max-width:560px){
+        .moon{width:40px; height:40px; top:16px; right:16px}
+        main{padding:0 16px 48px}
+        .hero{padding-top:20px}
+        .fecha{letter-spacing:.26em; text-indent:.26em; font-size:.72rem}
+        .fecha::before,.fecha::after{width:16px; margin:0 7px}
+        h1{font-size:clamp(2.3rem,10.5vw,3rem)}
+        .year{font-size:clamp(4.2rem,21vw,6rem)}
+        .mensaje{font-size:1.02rem; line-height:1.55; margin-top:18px}
+        .firma{font-size:clamp(2.4rem,10vw,3rem)}
+        .acciones{gap:9px; margin-top:26px}
+        .btn{padding:11px 18px; font-size:.95rem}
+        .pista{font-size:.86rem; line-height:1.5}
+        .cuenta{gap:7px}
+        .celda{padding:14px 2px 11px; border-radius:13px}
+        .celda b{font-size:clamp(1.65rem,8vw,2.2rem)}
+        .celda span{font-size:.64rem; letter-spacing:.16em; text-indent:.16em}
+        .espana{padding:11px 12px; gap:4px 12px}
+        .espana .reloj{font-size:1.18rem}
+        .espana-nota{font-size:.9rem}
+        section{margin-top:50px}
+        .formulario{margin-top:42px}
+        .form-caja{padding:24px 18px 20px; border-radius:19px}
+        .uvas{grid-template-columns:repeat(4,1fr)}
+        .deseos{grid-template-columns:1fr; max-width:340px}
+        .deseo,.deseo .cara{min-height:152px}
+        .lado{padding:18px 18px; gap:8px}
+        .dorso-titulo{font-size:2.1rem}
+        .dorso-texto{font-size:.96rem; line-height:1.52}
+        .frente strong{font-size:1.18rem}
+        .sec-numero{font-size:clamp(6rem,32vw,9rem)}
+        .feliz-titulo{font-size:clamp(2.4rem,11.5vw,3.6rem)}
+        .feliz-year{font-size:clamp(4.4rem,24vw,7rem)}
+        .feliz-msg{font-size:1.02rem}
+        .luz-overlay{padding-left:14px; padding-right:14px}
+        .luz-escena{width:min(92vw,400px)}
+        .contador-pill{padding:10px 16px; font-size:.92rem; border-radius:20px}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        .deseo .cara,.uva,.btn{transition:none}
+        .contador-pill b.salta{animation:none}
+        .deseo[aria-pressed="true"] .dorso::after,.deseo[aria-pressed="true"] .dorso-titulo,.deseo[aria-pressed="true"] .dorso-texto,.deseo[aria-pressed="true"] .dorso::before{animation:none}
+        .sec-numero.golpe,.sec-feliz-in,.luz-rayos,.luz-puntito,.destello,.feliz-titulo .letra,.feliz-year .letra{animation:none}
+        .feliz-titulo .letra,.feliz-year .letra{opacity:1; transform:none}
+        .luz-orbe,.rev-orbe{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="moon" aria-hidden="true"></div>
+    <!-- La música de Cristian, en bucle con relevo entre las dos copias -->
+    <audio id="musicaA" src="https://mascris79-beep.github.io/tarjeta-navidad/sin%20copyright.mp3.mp3" preload="auto" playsinline></audio>
+    <audio id="musicaB" src="https://mascris79-beep.github.io/tarjeta-navidad/sin%20copyright.mp3.mp3" preload="auto" playsinline></audio>
+
+    <main>
+      <header class="hero" id="hero">
+        <p class="fecha" id="fecha">31 de diciembre</p>
+        <h1><span id="titulo">Falta poco para el</span><span class="year" id="year">2027</span></h1>
+        <p class="pill" id="pill">Déjala abierta, a las doce pasa algo</p>
+        <p class="cuenta-label" id="cuentaLabel">Cuenta atrás para las doce en tu hora</p>
+        <div class="cuenta" role="timer" aria-label="Tiempo restante para Año Nuevo en tu hora local">
+          <div class="celda"><b id="d">–</b><span>Días</span></div>
+          <div class="celda"><b id="h">–</b><span>Horas</span></div>
+          <div class="celda"><b id="m">–</b><span>Minutos</span></div>
+          <div class="celda"><b id="s">–</b><span>Segundos</span></div>
+        </div>
+        <div class="espana" aria-label="Cuenta atrás para Año Nuevo en España">
+          <span class="donde">En <b>España</b> faltan</span>
+          <span class="reloj" id="espanaReloj">–</span>
+        </div>
+        <p class="espana-nota" id="espanaNota"></p>
+        <p class="mensaje" id="mensaje">Te he preparado algo para medianoche. Mientras tanto, calienta con las uvas de abajo… y no cierres esta tarjeta.</p>
+        <p class="firma-wrap"><span class="con-carino">Con cariño</span><span class="firma">Familia Lenis Gómez</span></p>
+
+        <div class="acciones">
+          <button class="btn btn-gold" id="btnEscribeDeseo" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.8Z"/></svg>
+            Escribe tu deseo
+          </button>
+          <button class="btn btn-ghost" id="btnCampanadas" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+            Tocar las campanadas
+          </button>
+          <button class="btn btn-ghost" id="btnCohetes" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="2.4"/></svg>
+            Lanzar cohetes
+          </button>
+          <button class="btn btn-ghost" id="btnMusica" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>Encender la música</span>
+          </button>
+        </div>
+        <p class="pista">Toca el cielo para lanzar cohetes donde quieras. La música arranca al primer toque.</p>
+        <div class="contador aperturas">
+          <div class="contador-pill" id="aperturasPill" aria-live="polite">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.8Z"/></svg>
+            <span><b id="aperturasCount">—</b> <span id="aperturasTexto">personas han abierto esta tarjeta</span></span>
+          </div>
+        </div>
+
+        <p class="musica-estado" id="musicaEstado" aria-live="polite">La música suena al primer toque en cualquier sitio.</p>
+
+        <svg class="skyline" viewBox="0 0 760 150" role="img" aria-label="Silueta de una ciudad de noche con una torre del reloj marcando casi las doce">
+          <path fill="#04061a" d="M0 150V96h52V70h44v40h34V58h40v52h30V84h38v-14h26l14-44 14 44h26v14h38v26h30V58h40v52h34V70h44v26h52v54Z"/>
+          <circle cx="380" cy="86" r="17" fill="#f5efe0"/>
+          <circle cx="380" cy="86" r="17" fill="none" stroke="#e8c476" stroke-width="2.5"/>
+          <path d="M380 86V74M380 86l7 4" stroke="#2a1f05" stroke-width="2.6" stroke-linecap="round"/>
+          <g fill="#f7dd9a">
+            <rect x="66" y="82" width="7" height="9"/><rect x="82" y="96" width="7" height="9"/>
+            <rect x="196" y="72" width="7" height="9"/><rect x="212" y="90" width="7" height="9"/>
+            <rect x="540" y="72" width="7" height="9"/><rect x="556" y="90" width="7" height="9"/>
+            <rect x="676" y="82" width="7" height="9"/><rect x="692" y="96" width="7" height="9"/>
+            <rect x="120" y="118" width="7" height="9"/><rect x="632" y="118" width="7" height="9"/>
+          </g>
+        </svg>
+      </header>
+
+      <section class="formulario" id="seccionFormulario" aria-labelledby="tituloFormulario">
+        <div class="form-caja">
+          <h2 id="tituloFormulario">Deja tu deseo</h2>
+          <p class="sub">Es opcional: escribe un deseo y quedará guardado, cerrado, hasta medianoche.</p>
+          <form id="formDeseo" novalidate>
+            <div class="campo">
+              <label for="campoNombre">Tu nombre</label>
+              <input id="campoNombre" name="nombre" type="text" maxlength="30" autocomplete="name" placeholder="¿Cómo te llamas?" />
+              <span class="cuenta-chars" id="cuentaNombre">0/30</span>
+            </div>
+            <div class="campo">
+              <label for="campoDeseo">Tu deseo</label>
+              <textarea id="campoDeseo" name="deseo" maxlength="90" rows="3" placeholder="Que el año que entra…"></textarea>
+              <span class="cuenta-chars" id="cuentaDeseo">0/90</span>
+            </div>
+            <p class="form-aviso">Al guardar, tu deseo se cierra como una luz hasta las doce. <b>Después de medianoche se verá en esta tarjeta con tu nombre</b>, junto a los deseos de los demás.</p>
+            <button class="btn btn-gold" id="btnGuardarDeseo" type="submit">Guardar mi deseo</button>
+            <p class="form-msg" id="formMsg" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section aria-labelledby="tituloUvas" id="seccionUvas">
+        <h2 id="tituloUvas">Las 12 uvas de la suerte</h2>
+        <p class="sub">Pulsa «Empezar» y come cada uva justo cuando suene su campanada. Si te las comes todas a tiempo, el año empieza redondo.</p>
+        <div class="racimo">
+          <svg class="hoja" viewBox="0 0 120 44" aria-hidden="true">
+            <path d="M60 42c-2-12 0-22 6-30" stroke="#7a5a2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M66 14C50 2 30 4 18 16c14 12 34 12 48-2Z" fill="#4e8f36"/>
+            <path d="M66 14c14-12 34-10 46 2-14 12-34 12-48-2Z" fill="#5da23c"/>
+          </svg>
+          <div class="uvas" id="uvas"></div>
+          <p class="marcador" id="marcador" aria-live="polite"></p>
+          <p class="resultado" id="resultado"></p>
+          <button class="btn btn-gold" id="btnEmpezar" type="button">Empezar las campanadas</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="tituloDeseos">
+        <h2 id="tituloDeseos">Tres deseos para ti</h2>
+        <p class="sub">Toca cada tarjeta para descubrirlos.</p>
+        <div class="deseos">
+          <button class="deseo" type="button" aria-pressed="false" aria-label="Deseo de salud, toca para verlo">
+            <span class="cara">
+              <span class="lado frente">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9Z"/></svg>
+                <strong>Salud</strong><small>Toca para abrir</small>
+              </span>
+              <span class="lado dorso"><span class="dorso-titulo">Salud</span><span class="dorso-texto">Salud de la buena, de la que se nota en la risa y en las ganas de salir a celebrarlo todo.</span></span>
+            </span>
+          </button>
+          <button class="deseo" type="button" aria-pressed="false" aria-label="Deseo de alegría, toca para verlo">
+            <span class="cara">
+              <span class="lado frente">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>
+                <strong>Alegría</strong><small>Toca para abrir</small>
+              </span>
+              <span class="lado dorso"><span class="dorso-titulo">Alegría</span><span class="dorso-texto">Alegría sin motivo aparente, de esa que aparece un martes cualquiera y te cambia el día.</span></span>
+            </span>
+          </button>
+          <button class="deseo" type="button" aria-pressed="false" aria-label="Deseo de fortuna, toca para verlo">
+            <span class="cara">
+              <span class="lado frente">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.8Z"/></svg>
+                <strong>Fortuna</strong><small>Toca para abrir</small>
+              </span>
+              <span class="lado dorso"><span class="dorso-titulo">Fortuna</span><span class="dorso-texto">Fortuna en lo importante: buena compañía, buenos planes y alguna que otra sorpresa agradable.</span></span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <footer>
+        <span class="grande" id="footerGrande">Nos vemos a las doce</span>
+        <span id="footerTexto">Que la última noche del año sea solo el aperitivo<br />de todo lo bueno que viene.</span>
+      </footer>
+
+      <section id="seccionRevelados" aria-labelledby="tituloRevelados" hidden>
+        <h2 id="tituloRevelados">Los deseos de esta noche</h2>
+        <p class="sub">Ya es Año Nuevo: estos son los deseos que se guardaron antes de medianoche.</p>
+        <div class="revelados-lista" id="reveladosLista"></div>
+      </section>
+    </main>
+
+    <div id="celebracion" hidden role="dialog" aria-modal="true" aria-label="Secuencia de medianoche">
+      <button class="sec-cerrar" id="btnCerrarSecuencia" type="button">Cerrar</button>
+      <div id="secCuenta">
+        <p class="sec-fase" id="secFase">Año Nuevo en…</p>
+        <div class="sec-numero" id="secNumero" aria-live="polite">3</div>
+        <div class="sec-puntos" id="secPuntos" aria-hidden="true"></div>
+        <p class="sec-detalle" id="secDetalle"></p>
+      </div>
+      <div id="secFeliz" hidden>
+        <p class="feliz-titulo" id="felizTitulo">¡Feliz Año!</p>
+        <p class="feliz-year" id="secYear">2027</p>
+        <p class="feliz-msg">Que el año que entra te traiga salud, risas de las buenas y motivos de sobra para brindar. Esta noche, las campanadas suenan por ti.</p>
+        <p class="firma-wrap"><span class="con-carino">Con cariño</span><span class="firma">Familia Lenis Gómez</span></p>
+        <div class="acciones sec-acciones">
+          <button class="btn btn-ghost" id="btnCerrarFeliz" type="button">Cerrar</button>
+        </div>
+      </div>
+      <button class="btn btn-gold sec-parar" id="btnPararSecuencia" type="button" hidden>Parar las campanadas</button>
+    </div>
+
+    <div class="luz-overlay" id="luzDeseo" hidden role="dialog" aria-modal="true" aria-label="Tu deseo guardado">
+      <button class="luz-cerrar" id="btnCerrarLuz" type="button">Cerrar</button>
+      <div class="luz-escena" id="luzEscena">
+        <div class="luz-rayos" aria-hidden="true"></div>
+        <div class="luz-orbe">
+          <div class="luz-contenido">
+            <p class="luz-kicker">Tu deseo</p>
+            <p class="luz-nombre" id="luzNombre"></p>
+            <p class="luz-texto" id="luzTexto"></p>
+          </div>
+        </div>
+      </div>
+      <div class="luz-final" id="luzFinal" hidden>
+        <div class="luz-puntito" aria-hidden="true"></div>
+        <h2>Deseo guardado</h2>
+        <p>Espera hasta el 31 a ver si se cumple…<br />A medianoche, todas las luces se abren.</p>
+        <div class="acciones"><button class="btn btn-gold" id="btnCerrarLuzFinal" type="button">Cerrar</button></div>
+      </div>
+    </div>
+
+    <div class="luz-overlay" id="revelacion" hidden role="dialog" aria-modal="true" aria-label="Los deseos se han cumplido">
+      <button class="luz-cerrar" id="btnCerrarRevelacion" type="button">Cerrar</button>
+      <div class="luz-escena rev-escena" id="revEscena">
+        <div class="luz-rayos" aria-hidden="true"></div>
+        <div class="luz-orbe rev-orbe" id="revOrbe">
+          <div class="luz-contenido">
+            <p class="rev-cumplido">¡Deseo cumplido!</p>
+            <p class="luz-nombre" id="revNombre"></p>
+            <p class="luz-texto" id="revTexto"></p>
+          </div>
+        </div>
+      </div>
+      <p class="rev-cuenta" id="revCuenta" aria-live="polite"></p>
+      <div class="luz-final" id="revFinal" hidden>
+        <div class="luz-puntito" aria-hidden="true"></div>
+        <h2>¡Feliz Año!</h2>
+        <p>Que se cumplan todos, uno a uno, durante todo el año.</p>
+        <p class="firma-wrap"><span class="con-carino">Con cariño</span><span class="firma">Familia Lenis Gómez</span></p>
+        <div class="acciones">
+          <button class="btn btn-ghost" id="btnOtraVezRevelacion" type="button">Verlos otra vez</button>
+          <button class="btn btn-gold" id="btnCerrarRevelacionFinal" type="button">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-gold parar-campanadas" id="btnPararCampanadas" type="button" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/><path d="m4 4 16 16"/></svg>
+      Parar las campanadas
+    </button>
+
+    <script>
+      (function(){
+        "use strict";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- Dos cuentas atrás: la tuya y la de España ----------
+           La principal es la hora local del visitante (detectada con Intl);
+           la de España (Europe/Madrid) va de referencia debajo. Ejemplo:
+           en Colombia, cuando en España es medianoche allí son las 18:00
+           del 31, y la tarjeta lo dice con su hora. A tu medianoche local
+           se enciende la celebración; si la de España llega antes estando
+           la tarjeta abierta, también hay cohetes. */
+        var visitorTz = "tu zona";
+        try { visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone || visitorTz; } catch (e) {}
+        var esEspana = visitorTz === "Europe/Madrid";
+        var ciudad = visitorTz.split("/").pop().replace(/_/g, " ");
+        var ciudades = { "Bogota":"Bogotá", "Mexico City":"Ciudad de México", "Sao Paulo":"São Paulo", "New York":"Nueva York", "Los Angeles":"Los Ángeles" };
+        if (ciudades[ciudad]) ciudad = ciudades[ciudad];
+
+        function tzOffsetMs(date, tz){
+          var parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit",
+            hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+          }).formatToParts(date);
+          var p = {};
+          parts.forEach(function(x){ p[x.type] = x.value; });
+          var asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute, +p.second);
+          return asUTC - Math.floor(date.getTime() / 1000) * 1000;
+        }
+        function zonedMidnight(year, tz){
+          var guess = Date.UTC(year, 0, 1, 0, 0, 0);
+          var instant = guess - tzOffsetMs(new Date(guess), tz);
+          instant = guess - tzOffsetMs(new Date(instant), tz);
+          return new Date(instant);
+        }
+
+        var now0 = new Date();
+        var yaEsAnoNuevo = now0.getMonth() === 0 && now0.getDate() <= 7;
+        var displayYear = yaEsAnoNuevo ? now0.getFullYear() : now0.getFullYear() + 1;
+        var target = new Date(displayYear, 0, 1, 0, 0, 0); /* tu medianoche local */
+        var spainTarget = zonedMidnight(displayYear, "Europe/Madrid");
+        document.getElementById("year").textContent = displayYear;
+        var elD = document.getElementById("d"), elH = document.getElementById("h"),
+            elM = document.getElementById("m"), elS = document.getElementById("s");
+        var elEspana = document.getElementById("espanaReloj");
+        var elEspanaNota = document.getElementById("espanaNota");
+        var isCelebration = false;
+        var secuenciaEnCurso = false, secuenciaHecha = false, secuenciaLista = false;
+        var greeting = "Que el año que entra te traiga salud, risas de las buenas y motivos de sobra para brindar. Esta noche, las campanadas suenan por ti.";
+        var waitingMsg = "Te he preparado algo para medianoche. Mientras tanto, calienta con las uvas de abajo… y no cierres esta tarjeta.";
+        function pad(n){ return (n < 10 ? "0" : "") + n; }
+        function fmtDur(ms){
+          var sec = Math.max(0, Math.floor(ms / 1000));
+          var d = Math.floor(sec / 86400);
+          var resto = pad(Math.floor(sec % 86400 / 3600)) + ":" + pad(Math.floor(sec % 3600 / 60)) + ":" + pad(sec % 60);
+          return d > 0 ? d + (d === 1 ? " día · " : " días · ") + resto : resto;
+        }
+        /* Cuándo es la medianoche española en la hora del visitante */
+        var notaEspana;
+        if (esEspana){
+          notaEspana = "Estás en la hora de España: las dos cuentas coinciden.";
+        } else {
+          var f = new Intl.DateTimeFormat("es-ES", {
+            day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+          }).formatToParts(spainTarget);
+          var fp = {};
+          f.forEach(function(x){ fp[x.type] = x.value; });
+          notaEspana = "En España será Año Nuevo cuando para ti sean las <b>" +
+            fp.hour + ":" + fp.minute + " del " + fp.day + " de " + fp.month + "</b>.";
+        }
+        elEspanaNota.innerHTML = notaEspana;
+        function setWaiting(){
+          isCelebration = false;
+          document.getElementById("fecha").textContent = "31 de diciembre";
+          document.getElementById("titulo").textContent = "Falta poco para el";
+          document.getElementById("pill").hidden = false;
+          document.getElementById("cuentaLabel").textContent =
+            esEspana ? "Cuenta atrás para las doce en tu hora (España)"
+                     : "Cuenta atrás para las doce en tu hora (" + ciudad + ")";
+          document.getElementById("mensaje").textContent = waitingMsg;
+          document.getElementById("footerGrande").textContent = "Nos vemos a las doce";
+        }
+        function setCelebration(){
+          isCelebration = true;
+          document.getElementById("fecha").textContent = "1 de enero";
+          document.getElementById("titulo").textContent = "¡Feliz Año!";
+          document.getElementById("pill").hidden = true;
+          document.getElementById("cuentaLabel").textContent =
+            "Ya estamos en " + displayYear + (esEspana ? "" : " en tu hora (" + ciudad + ")");
+          document.getElementById("mensaje").textContent = greeting;
+          document.getElementById("footerGrande").textContent = "¡Feliz " + displayYear + "!";
+          elD.textContent = "0"; elH.textContent = "00"; elM.textContent = "00"; elS.textContent = "00";
+        }
+        var prevSpainDiff = spainTarget - now0;
+        function tick(){
+          var now = new Date();
+          var spainDiff = spainTarget - now;
+          if (spainDiff <= 0){
+            elEspana.textContent = "¡Ya es Año Nuevo!";
+            if (prevSpainDiff > 0 && !esEspana){
+              /* La medianoche española llega con la tarjeta abierta */
+              elEspanaNota.innerHTML = "¡Ya es Año Nuevo en España! Tu cuenta sigue hasta tu medianoche.";
+              barrage(14, { sound: true, big: true });
+              confettiBurst();
+              comprobarRevelacion();
+            } else if (!esEspana && !isCelebration){
+              elEspanaNota.innerHTML = "En España ya es Año Nuevo. Tu cuenta sigue hasta tu medianoche.";
+            }
+          } else {
+            elEspana.textContent = fmtDur(spainDiff);
+          }
+          prevSpainDiff = spainDiff;
+          if (isCelebration) return;
+          var diff = target - now;
+          if (secuenciaEnCurso) return;
+          /* Secuencia hacia atrás: 3-2-1 y las 12 campanadas antes de las
+             doce, para que «¡Feliz Año!» caiga a las 00:00:00 en punto. */
+          if (!secuenciaHecha && secuenciaLista && diff <= 24500 && diff > -120000){
+            iniciarSecuencia();
+            return;
+          }
+          if (diff <= 0){
+            setCelebration();
+            if (!secuenciaHecha){
+              secuenciaHecha = true;
+              grandFinale(); confettiBurst();
+              comprobarRevelacion();
+            }
+            return;
+          }
+          var sec = Math.floor(diff / 1000);
+          elD.textContent = Math.floor(sec / 86400);
+          elH.textContent = pad(Math.floor(sec % 86400 / 3600));
+          elM.textContent = pad(Math.floor(sec % 3600 / 60));
+          elS.textContent = pad(sec % 60);
+        }
+        if (yaEsAnoNuevo) setCelebration(); else setWaiting();
+
+        /* ---------- Audio: campanadas, cohetes y música, todo sintetizado ---------- */
+        var audio = null, master = null, noiseBuf = null;
+        function ensureAudio(){
+          if (!audio){
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC){
+              audio = new AC();
+              var comp = audio.createDynamicsCompressor();
+              comp.threshold.value = -16; comp.ratio.value = 8;
+              comp.attack.value = .004; comp.release.value = .24;
+              master = audio.createGain(); master.gain.value = .95;
+              master.connect(comp); comp.connect(audio.destination);
+            }
+          }
+          if (audio && audio.state === "suspended") audio.resume();
+          return audio;
+        }
+        function getNoise(ctx){
+          if (!noiseBuf){
+            var len = ctx.sampleRate * 2;
+            noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+            var data = noiseBuf.getChannelData(0);
+            for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          }
+          return noiseBuf;
+        }
+        function noiseHit(t, dur, filterType, freqFrom, freqTo, gainVal, q){
+          var ctx = audio; if (!ctx) return;
+          var src = ctx.createBufferSource(); src.buffer = getNoise(ctx);
+          src.loop = true;
+          var filter = ctx.createBiquadFilter();
+          filter.type = filterType; filter.Q.value = q || .8;
+          filter.frequency.setValueAtTime(freqFrom, t);
+          filter.frequency.exponentialRampToValueAtTime(Math.max(freqTo, 30), t + dur);
+          var g = ctx.createGain();
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(gainVal, t + .015);
+          g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+          src.connect(filter); filter.connect(g); g.connect(master);
+          src.start(t, Math.random() * 1.2); src.stop(t + dur + .05);
+        }
+        /* Campanada con volumen bien presente */
+        function bell(freq, when, gainVal){
+          var ctx = ensureAudio(); if (!ctx || ctx.state !== "running") return;
+          var t = ctx.currentTime + (when || 0);
+          var vol = gainVal || .5;
+          [[1,1],[2.02,.6],[2.74,.38],[3.76,.2],[5.4,.09]].forEach(function(part){
+            var osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "sine"; osc.frequency.value = freq * part[0];
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(vol * part[1], t + .01);
+            g.gain.exponentialRampToValueAtTime(.0001, t + 2.6);
+            osc.connect(g); g.connect(master);
+            osc.start(t); osc.stop(t + 2.7);
+          });
+          /* golpe del badajo */
+          noiseHit(t, .09, "bandpass", 2400, 1600, vol * .35, 2);
+        }
+        function pop(){
+          var ctx = ensureAudio(); if (!ctx) return;
+          var t = ctx.currentTime;
+          var osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, t);
+          osc.frequency.exponentialRampToValueAtTime(180, t + .12);
+          g.gain.setValueAtTime(.22, t);
+          g.gain.exponentialRampToValueAtTime(.0001, t + .14);
+          osc.connect(g); g.connect(master);
+          osc.start(t); osc.stop(t + .15);
+        }
+        /* Secuencia de campanadas con botón para pararlas */
+        var bellTimers = [];
+        function duckMusic(duck){
+          music.ducked = duck;
+          bajarMusica(duck);
+        }
+        function showStopBells(show){
+          document.getElementById("btnPararCampanadas").hidden = !show;
+        }
+        function stopBellTimers(){
+          bellTimers.forEach(clearTimeout);
+          bellTimers = [];
+        }
+        function stopBells(){
+          stopBellTimers();
+          showStopBells(false);
+          duckMusic(false);
+        }
+        /* Silbido de subida + soplido del cohete al lanzarse */
+        function launchSound(){
+          var ctx = ensureAudio(); if (!ctx || ctx.state !== "running") return;
+          var t = ctx.currentTime;
+          noiseHit(t, .85, "bandpass", 500, 3200, .10, 1.4);
+          var osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(950 + Math.random() * 250, t);
+          osc.frequency.exponentialRampToValueAtTime(2300 + Math.random() * 500, t + .7);
+          var vib = ctx.createOscillator(), vibG = ctx.createGain();
+          vib.frequency.value = 28; vibG.gain.value = 26;
+          vib.connect(vibG); vibG.connect(osc.frequency);
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(.028, t + .12);
+          g.gain.linearRampToValueAtTime(0, t + .78);
+          osc.connect(g); g.connect(master);
+          osc.start(t); osc.stop(t + .82);
+          vib.start(t); vib.stop(t + .82);
+        }
+        /* Explosión: estampido grave, onda expansiva y crepitación */
+        var lastBoom = 0;
+        function boom(big){
+          var ctx = ensureAudio(); if (!ctx || ctx.state !== "running") return;
+          var nowMs = performance.now();
+          if (nowMs - lastBoom < 80) return;
+          lastBoom = nowMs;
+          var t = ctx.currentTime;
+          var vol = big ? 1 : .62;
+          var sub = ctx.createOscillator(), sg = ctx.createGain();
+          sub.type = "sine";
+          sub.frequency.setValueAtTime(135, t);
+          sub.frequency.exponentialRampToValueAtTime(36, t + .55);
+          sg.gain.setValueAtTime(.5 * vol, t);
+          sg.gain.exponentialRampToValueAtTime(.0001, t + .65);
+          sub.connect(sg); sg.connect(master);
+          sub.start(t); sub.stop(t + .7);
+          noiseHit(t, .8, "lowpass", 1100, 90, .55 * vol, .6);
+          noiseHit(t, .22, "highpass", 1800, 3200, .16 * vol, .7);
+          var cracks = big ? 16 : 9;
+          for (var i = 0; i < cracks; i++){
+            noiseHit(t + .06 + Math.random() * .75, .035 + Math.random() * .04,
+                     "highpass", 2600 + Math.random() * 2200, 4200, .05 + Math.random() * .06, 1);
+          }
+        }
+
+        /* ---------- Música: el MP3 de Cristian, en bucle con relevo ----------
+           Dos copias de la misma pista. Cuando a la que suena le quedan
+           unos 3 segundos, la otra arranca desde el principio y entra a
+           volumen normal en ~250 ms mientras la saliente se apaga en 3 s.
+           Así la música nunca para ni se corta en el empalme. Sin
+           instrumental de reserva: solo su archivo. */
+        var pistas = [document.getElementById("musicaA"), document.getElementById("musicaB")];
+        var pistaActiva = 0, relevoEnCurso = false;
+        var VOL_NORMAL = .85, VOL_BAJO = .2;
+        var music = { on: false, quiere: false, stoppedByUser: false, ducked: false };
+
+        function musicaEstado(texto){
+          var el = document.getElementById("musicaEstado");
+          if (el) el.textContent = texto;
+        }
+        function volumenObjetivo(){ return music.ducked ? VOL_BAJO : VOL_NORMAL; }
+        function fundir(pista, destino, ms, alTerminar){
+          if (!pista) return;
+          if (pista._fundido) clearInterval(pista._fundido);
+          var inicio = pista.volume, pasos = Math.max(1, Math.round(ms / 50)), paso = 0;
+          pista._fundido = setInterval(function(){
+            paso++;
+            pista.volume = Math.min(1, Math.max(0, inicio + (destino - inicio) * (paso / pasos)));
+            if (paso >= pasos){
+              clearInterval(pista._fundido); pista._fundido = null;
+              pista.volume = destino;
+              if (alTerminar) alTerminar();
+            }
+          }, 50);
+        }
+        function bajarMusica(bajar){
+          pistas.forEach(function(pista){
+            if (pista && !pista.paused) fundir(pista, bajar ? VOL_BAJO : VOL_NORMAL, 650);
+          });
+        }
+        function updateMusicBtn(){
+          var btn = document.getElementById("btnMusica");
+          if (!btn) return;
+          btn.setAttribute("aria-pressed", String(music.on));
+          btn.querySelector("span").textContent = music.on ? "Parar la música" : "Encender la música";
+        }
+        function startMusic(){
+          if (music.on) return;
+          music.quiere = true;
+          music.stoppedByUser = false;
+          var pista = pistas[pistaActiva];
+          if (!pista) return;
+          if (pista.paused){
+            pista.volume = volumenObjetivo();
+            var promesa = pista.play();
+            if (promesa && promesa.catch){
+              promesa.then(function(){
+                music.on = true;
+                musicaEstado("La música está sonando. ¡A celebrar!");
+                updateMusicBtn();
+              }).catch(function(){
+                music.on = false;
+                musicaEstado("Toca en cualquier sitio y la música suena.");
+                updateMusicBtn();
+              });
+            } else {
+              music.on = true;
+              musicaEstado("La música está sonando. ¡A celebrar!");
+              updateMusicBtn();
+            }
+          } else {
+            music.on = true;
+            updateMusicBtn();
+          }
+        }
+        function stopMusic(byUser){
+          if (byUser) music.stoppedByUser = true;
+          music.quiere = false;
+          music.on = false;
+          relevoEnCurso = false;
+          pistas.forEach(function(pista){
+            if (!pista) return;
+            if (pista._fundido) clearInterval(pista._fundido);
+            pista.pause();
+          });
+          musicaEstado("Música parada. Pulsa «Encender la música» para oírla.");
+          updateMusicBtn();
+        }
+        /* El relevo: entra la copia nueva, sale la vieja apagándose */
+        function relevo(){
+          if (relevoEnCurso || !music.on) return;
+          relevoEnCurso = true;
+          var saliente = pistas[pistaActiva];
+          var entrante = pistas[1 - pistaActiva];
+          if (!entrante){ relevoEnCurso = false; return; }
+          try { entrante.currentTime = 0; } catch (e) {}
+          entrante.volume = 0;
+          var promesa = entrante.play();
+          function entra(){
+            pistaActiva = 1 - pistaActiva;
+            fundir(entrante, volumenObjetivo(), 250);
+            fundir(saliente, 0, 3000, function(){
+              saliente.pause();
+              try { saliente.currentTime = 0; } catch (e) {}
+              relevoEnCurso = false;
+            });
+          }
+          if (promesa && promesa.catch){
+            promesa.then(entra).catch(function(){
+              relevoEnCurso = false;
+              fundir(saliente, volumenObjetivo(), 400);
+            });
+          } else entra();
+        }
+        pistas.forEach(function(pista, idx){
+          if (!pista) return;
+          pista.addEventListener("timeupdate", function(){
+            if (!music.on || idx !== pistaActiva || relevoEnCurso) return;
+            if (isFinite(pista.duration) && pista.duration > 6){
+              var quedan = pista.duration - pista.currentTime;
+              if (quedan <= 3.05 && quedan > 0) relevo();
+            }
+          });
+          pista.addEventListener("ended", function(){
+            /* Red de seguridad si el relevo no llegó a tiempo */
+            if (music.on && idx === pistaActiva && !relevoEnCurso){
+              try { pista.currentTime = 0; } catch (e) {}
+              pista.volume = volumenObjetivo();
+              var pr = pista.play();
+              if (pr && pr.catch) pr.catch(function(){});
+            }
+          });
+        });
+        /* Tintineo suave de la luz del deseo */
+        function tintineo(){
+          ensureAudio();
+          bell(1567.98, 0, .1);
+          bell(2093, .14, .08);
+          bell(2637.02, .3, .06);
+        }
+
+        /* ---------- Servidor de deseos (Cloudflare de Cristian) ----------
+           Si la API falla, la tarjeta sigue funcionando sin romperse:
+           el contador se oculta y el formulario avisa para reintentar. */
+        var API_DESEOS = "https://tarjeta-deseos.mascris79.workers.dev";
+        function pedirJSON(ruta, opciones){
+          opciones = opciones || {};
+          var controlador = ("AbortController" in window) ? new AbortController() : null;
+          var temporizador = controlador ? setTimeout(function(){ controlador.abort(); }, 9000) : null;
+          if (controlador) opciones.signal = controlador.signal;
+          return fetch(API_DESEOS + ruta, opciones).then(function(respuesta){
+            if (temporizador) clearTimeout(temporizador);
+            if (!respuesta.ok) throw new Error("API " + respuesta.status);
+            return respuesta.json().catch(function(){ return {}; });
+          }).catch(function(error){
+            if (temporizador) clearTimeout(temporizador);
+            throw error;
+          });
+        }
+        function mostrarAperturas(total){
+          var pill = document.getElementById("aperturasPill");
+          var numero = document.getElementById("aperturasCount");
+          var texto = document.getElementById("aperturasTexto");
+          if (!pill || typeof total !== "number" || !isFinite(total)) return;
+          numero.textContent = total.toLocaleString("es-ES");
+          texto.textContent = total === 1
+            ? "persona ha abierto esta tarjeta"
+            : "personas han abierto esta tarjeta";
+          numero.classList.remove("salta");
+          void numero.offsetWidth;
+          numero.classList.add("salta");
+        }
+        var aperturaRegistrada = false;
+        function registrarApertura(){
+          if (aperturaRegistrada) return;
+          aperturaRegistrada = true;
+          /* En navegadores de prueba no se suma apertura: solo se lee. */
+          if (navigator.webdriver){
+            pedirJSON("/estado").then(function(datos){
+              mostrarAperturas(datos.contador);
+            }).catch(function(){});
+            return;
+          }
+          pedirJSON("/apertura", { method: "POST" }).then(function(datos){
+            if (typeof datos.contador === "number") mostrarAperturas(datos.contador);
+            else if (typeof datos.aperturas === "number") mostrarAperturas(datos.aperturas);
+            else return pedirJSON("/estado").then(function(estado){
+              mostrarAperturas(estado.contador);
+            });
+          }).catch(function(){
+            var pill = document.getElementById("aperturasPill");
+            if (pill) pill.hidden = true;
+          });
+        }
+
+        /* ---------- Formulario «Deja tu deseo» y su luz ---------- */
+        var campoNombre = document.getElementById("campoNombre");
+        var campoDeseo = document.getElementById("campoDeseo");
+        var cuentaNombre = document.getElementById("cuentaNombre");
+        var cuentaDeseo = document.getElementById("cuentaDeseo");
+        var formMsg = document.getElementById("formMsg");
+        function actualizarContadores(){
+          cuentaNombre.textContent = campoNombre.value.length + "/30";
+          cuentaDeseo.textContent = campoDeseo.value.length + "/90";
+        }
+        campoNombre.addEventListener("input", actualizarContadores);
+        campoDeseo.addEventListener("input", actualizarContadores);
+        actualizarContadores();
+        document.getElementById("btnEscribeDeseo").addEventListener("click", function(){
+          document.getElementById("seccionFormulario").scrollIntoView({
+            behavior: reduced ? "auto" : "smooth", block: "start"
+          });
+          setTimeout(function(){
+            try { campoNombre.focus({ preventScroll: true }); }
+            catch (e) { campoNombre.focus(); }
+          }, reduced ? 60 : 700);
+        });
+
+        var luzOverlay = document.getElementById("luzDeseo");
+        var luzEscena = document.getElementById("luzEscena");
+        var luzFinal = document.getElementById("luzFinal");
+        var luzTimers = [];
+        function luzDespues(ms, fn){ luzTimers.push(setTimeout(fn, ms)); }
+        function cerrarLuz(){
+          luzTimers.forEach(clearTimeout); luzTimers = [];
+          luzOverlay.hidden = true;
+          luzOverlay.classList.remove("abierta", "cerrando");
+          document.body.style.overflow = "";
+        }
+        function mostrarLuz(nombre, deseo){
+          document.getElementById("luzNombre").textContent = nombre;
+          document.getElementById("luzTexto").textContent = deseo;
+          luzTimers.forEach(clearTimeout); luzTimers = [];
+          luzFinal.hidden = true;
+          luzEscena.hidden = false;
+          luzOverlay.hidden = false;
+          luzOverlay.classList.remove("abierta", "cerrando");
+          document.body.style.overflow = "hidden";
+          tintineo();
+          requestAnimationFrame(function(){
+            requestAnimationFrame(function(){ luzOverlay.classList.add("abierta"); });
+          });
+          luzDespues(900, function(){
+            launch(W * .5, H * .16, { sound: true, big: true });
+          });
+          /* Se cierra hasta un puntito y aparece el mensaje */
+          luzDespues(3600, function(){
+            luzOverlay.classList.add("cerrando");
+            tintineo();
+          });
+          luzDespues(4900, function(){
+            luzEscena.hidden = true;
+            luzFinal.hidden = false;
+            document.getElementById("btnCerrarLuzFinal").focus();
+          });
+        }
+        document.getElementById("btnCerrarLuz").addEventListener("click", cerrarLuz);
+        document.getElementById("btnCerrarLuzFinal").addEventListener("click", cerrarLuz);
+
+        var guardandoDeseo = false;
+        document.getElementById("formDeseo").addEventListener("submit", function(e){
+          e.preventDefault();
+          if (guardandoDeseo) return;
+          ensureAudio();
+          var nombre = campoNombre.value.trim().slice(0, 30);
+          var deseo = campoDeseo.value.trim().slice(0, 90);
+          if (!nombre){
+            formMsg.textContent = "Escribe tu nombre para que sepamos de quién es el deseo.";
+            campoNombre.focus();
+            return;
+          }
+          if (!deseo){
+            formMsg.textContent = "Escribe tu deseo, aunque sea cortito.";
+            campoDeseo.focus();
+            return;
+          }
+          guardandoDeseo = true;
+          var btn = document.getElementById("btnGuardarDeseo");
+          btn.disabled = true;
+          btn.textContent = "Guardando…";
+          formMsg.textContent = "";
+          pedirJSON("/deseo", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nombre: nombre, deseo: deseo })
+          }).then(function(){
+            formMsg.textContent = "Deseo guardado. Espera hasta el 31 a ver si se cumple…";
+            campoNombre.value = "";
+            campoDeseo.value = "";
+            actualizarContadores();
+            mostrarLuz(nombre, deseo);
+          }).catch(function(){
+            formMsg.textContent = "No se ha podido guardar ahora mismo. Tu deseo sigue escrito: inténtalo otra vez en un momento.";
+          }).then(function(){
+            guardandoDeseo = false;
+            btn.disabled = false;
+            btn.textContent = "Guardar mi deseo";
+          });
+        });
+
+        /* ---------- Revelación tras medianoche (hora de España) ----------
+           Antes de medianoche no se muestra ningún deseo de nadie. Cuando
+           el servidor dice revelado, los deseos se abren de uno en uno,
+           3 segundos cada uno, entre cohetes de fiesta. */
+        var deseosRevelados = [];
+        var revelacionPendiente = false;
+        var revelacionEnCurso = false;
+        var revOverlay = document.getElementById("revelacion");
+        var revEscena = document.getElementById("revEscena");
+        var revOrbe = document.getElementById("revOrbe");
+        var revFinal = document.getElementById("revFinal");
+        var revCuenta = document.getElementById("revCuenta");
+        var revTimers = [], revCohetes = null;
+        (function destellos(){
+          [revEscena, luzEscena].forEach(function(escena){
+            if (!escena) return;
+            for (var i = 0; i < 26; i++){
+              var d = document.createElement("span");
+              d.className = "destello";
+              var tam = 3 + Math.random() * 5;
+              d.style.width = tam + "px";
+              d.style.height = tam + "px";
+              d.style.left = (Math.random() * 100) + "%";
+              d.style.top = (Math.random() * 100) + "%";
+              d.style.animationDelay = (Math.random() * 2.4) + "s";
+              d.style.boxShadow = "0 0 12px 3px rgba(247,221,154,.8)";
+              escena.appendChild(d);
+            }
+          });
+        })();
+        function normalizarDeseo(d){
+          if (!d) return null;
+          var nombre = String(d.nombre || d.name || "").trim();
+          var texto = String(d.deseo || d.texto || d.text || "").trim();
+          if (!nombre && !texto) return null;
+          return { nombre: nombre || "Alguien", deseo: texto };
+        }
+        function pintarListaRevelados(){
+          var seccion = document.getElementById("seccionRevelados");
+          var lista = document.getElementById("reveladosLista");
+          lista.textContent = "";
+          deseosRevelados.forEach(function(d){
+            var card = document.createElement("div");
+            card.className = "revelado-card";
+            var n = document.createElement("span");
+            n.className = "r-nombre"; n.textContent = d.nombre;
+            var t = document.createElement("span");
+            t.className = "r-texto"; t.textContent = d.deseo;
+            card.appendChild(n); card.appendChild(t);
+            lista.appendChild(card);
+          });
+          seccion.hidden = deseosRevelados.length === 0;
+        }
+        function cerrarRevelacion(){
+          revTimers.forEach(clearTimeout); revTimers = [];
+          if (revCohetes){ clearInterval(revCohetes); revCohetes = null; }
+          revelacionEnCurso = false;
+          revOverlay.hidden = true;
+          document.body.style.overflow = "";
+        }
+        function iniciarRevelacion(){
+          if (!deseosRevelados.length || revelacionEnCurso) return;
+          revelacionPendiente = false;
+          revelacionEnCurso = true;
+          revTimers.forEach(clearTimeout); revTimers = [];
+          revFinal.hidden = true;
+          revEscena.hidden = false;
+          revCuenta.hidden = false;
+          revOverlay.hidden = false;
+          document.body.style.overflow = "hidden";
+          ensureAudio();
+          tintineo();
+          confettiBurst();
+          barrage(10, { sound: true, big: true });
+          if (revCohetes) clearInterval(revCohetes);
+          revCohetes = setInterval(function(){
+            launch(undefined, undefined, { sound: true, big: Math.random() < .4 });
+            if (Math.random() < .5){
+              setTimeout(function(){ launch(undefined, undefined, { sound: true }); }, 240);
+            }
+          }, 620);
+          deseosRevelados.forEach(function(d, i){
+            revTimers.push(setTimeout(function(){
+              document.getElementById("revNombre").textContent = d.nombre;
+              document.getElementById("revTexto").textContent = d.deseo;
+              revCuenta.textContent = "Deseo " + (i + 1) + " de " + deseosRevelados.length;
+              revOrbe.classList.remove("visible");
+              void revOrbe.offsetWidth;
+              requestAnimationFrame(function(){ revOrbe.classList.add("visible"); });
+              tintineo();
+            }, i * 3000));
+            revTimers.push(setTimeout(function(){
+              revOrbe.classList.remove("visible");
+            }, i * 3000 + 2520));
+          });
+          revTimers.push(setTimeout(function(){
+            if (revCohetes){ clearInterval(revCohetes); revCohetes = null; }
+            revEscena.hidden = true;
+            revCuenta.hidden = true;
+            revFinal.hidden = false;
+            revelacionEnCurso = false;
+            grandFinale();
+            confettiBurst();
+            document.getElementById("btnCerrarRevelacionFinal").focus();
+          }, deseosRevelados.length * 3000 + 350));
+        }
+        document.getElementById("btnCerrarRevelacion").addEventListener("click", cerrarRevelacion);
+        document.getElementById("btnCerrarRevelacionFinal").addEventListener("click", cerrarRevelacion);
+        document.getElementById("btnOtraVezRevelacion").addEventListener("click", function(){
+          revelacionEnCurso = false;
+          iniciarRevelacion();
+        });
+        document.addEventListener("keydown", function(e){
+          if (e.key !== "Escape") return;
+          if (!luzOverlay.hidden) cerrarLuz();
+          if (!revOverlay.hidden) cerrarRevelacion();
+        });
+        function comprobarRevelacion(){
+          return pedirJSON("/estado").then(function(estado){
+            mostrarAperturas(estado.contador);
+            if (!estado.revelado) return;
+            var lista = (estado.deseos || []).map(normalizarDeseo).filter(Boolean);
+            deseosRevelados = lista;
+            /* Ya pasó medianoche: el formulario deja paso a los deseos */
+            document.getElementById("seccionFormulario").hidden = true;
+            document.getElementById("btnEscribeDeseo").hidden = true;
+            pintarListaRevelados();
+            if (!lista.length) return;
+            if (secuenciaEnCurso || !document.getElementById("celebracion").hidden){
+              revelacionPendiente = true;
+            } else if (revOverlay.hidden && luzOverlay.hidden){
+              setTimeout(iniciarRevelacion, 900);
+            } else {
+              revelacionPendiente = true;
+            }
+          }).catch(function(){ /* sin API, la tarjeta sigue igual */ });
+        }
+
+        /* ---------- Cielo: estrellas y cohetes ---------- */
+        var canvas = document.getElementById("sky");
+        var ctx2 = canvas.getContext("2d");
+        var W = 0, H = 0, stars = [], rockets = [], sparks = [], confetti = [], flashes = [];
+        function confettiBurst(){
+          var n = reduced ? 40 : 170;
+          for (var i = 0; i < n; i++){
+            confetti.push({
+              x: Math.random() * W, y: -20 - Math.random() * H * .35,
+              w: 5 + Math.random() * 6, h: 8 + Math.random() * 8,
+              vy: 1.6 + Math.random() * 2.4, sway: Math.random() * Math.PI * 2,
+              rot: Math.random() * Math.PI, vr: (Math.random() - .5) * .22,
+              color: COLORS[Math.floor(Math.random() * COLORS.length)]
+            });
+          }
+        }
+        var COLORS = ["#f7dd9a","#e8c476","#ff8fa3","#8fd0ff","#b8f0a0","#d3a6ff","#ffffff"];
+        function resize(){
+          W = canvas.width = window.innerWidth;
+          H = canvas.height = window.innerHeight;
+          stars = [];
+          var n = Math.min(170, Math.floor(W * H / 9000));
+          for (var i = 0; i < n; i++){
+            stars.push({ x: Math.random() * W, y: Math.random() * H * .85,
+                         r: Math.random() * 1.4 + .4, p: Math.random() * Math.PI * 2 });
+          }
+        }
+        resize(); window.addEventListener("resize", resize);
+
+        var TIPOS = ["peonia", "anillo", "sauce", "doble", "crepitante", "peonia"];
+        function launch(x, targetY, opts){
+          opts = opts || {};
+          if (rockets.length > 42) return;
+          rockets.push({
+            x: (typeof x === "number") ? x : W * (.08 + Math.random() * .84),
+            y: H + 6,
+            vy: -(H * .0125 + Math.random() * 2.6),
+            vx: (Math.random() - .5) * .7,
+            targetY: (typeof targetY === "number") ? targetY : H * (.1 + Math.random() * .34),
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            color2: COLORS[Math.floor(Math.random() * COLORS.length)],
+            tipo: opts.tipo || TIPOS[Math.floor(Math.random() * TIPOS.length)],
+            big: !!opts.big,
+            sound: !!opts.sound
+          });
+          if (opts.sound) launchSound();
+        }
+        function addSpark(x, y, vx, vy, o){
+          sparks.push({
+            x: x, y: y, px: x, py: y, vx: vx, vy: vy,
+            life: 1, decay: o.decay, color: o.color, size: o.size,
+            gravity: o.gravity, drag: o.drag,
+            twinkle: !!o.twinkle, crackle: !!o.crackle
+          });
+        }
+        function explode(r){
+          var scale = r.big ? 1.45 : 1;
+          flashes.push({ x: r.x, y: r.y, r: (r.big ? 120 : 78), life: 1, color: r.color });
+          var i, a, sp;
+          if (r.tipo === "anillo"){
+            var n = reduced ? 34 : 64;
+            for (i = 0; i < n; i++){
+              a = (i / n) * Math.PI * 2;
+              sp = 4.9 * scale;
+              addSpark(r.x, r.y, Math.cos(a) * sp, Math.sin(a) * sp, {
+                decay: .009 + Math.random() * .004, size: 2.1,
+                color: i % 5 === 0 ? "#ffffff" : r.color, gravity: .028, drag: .982
+              });
+            }
+          } else if (r.tipo === "sauce"){
+            var nw = reduced ? 40 : 96;
+            for (i = 0; i < nw; i++){
+              a = Math.random() * Math.PI * 2;
+              sp = (Math.pow(Math.random(), .6) * 4.4 + 1.2) * scale;
+              addSpark(r.x, r.y, Math.cos(a) * sp, Math.sin(a) * sp, {
+                decay: .0042 + Math.random() * .003, size: 1.7,
+                color: Math.random() < .8 ? "#f7dd9a" : "#e8c476",
+                gravity: .052, drag: .992, twinkle: true
+              });
+            }
+          } else if (r.tipo === "doble"){
+            var nd = reduced ? 44 : 88;
+            for (i = 0; i < nd; i++){
+              a = Math.random() * Math.PI * 2;
+              var outer = i % 2 === 0;
+              sp = (outer ? 5.6 : 3.1) * scale * (.88 + Math.random() * .2);
+              addSpark(r.x, r.y, Math.cos(a) * sp, Math.sin(a) * sp, {
+                decay: .008 + Math.random() * .008, size: outer ? 2.2 : 1.9,
+                color: outer ? r.color : r.color2, gravity: .04, drag: .984, twinkle: !outer
+              });
+            }
+          } else { /* peonía y crepitante */
+            var np = reduced ? 40 : (r.big ? 150 : 104);
+            for (i = 0; i < np; i++){
+              a = Math.random() * Math.PI * 2;
+              sp = (Math.pow(Math.random(), .5) * 6.1 + .7) * scale;
+              addSpark(r.x, r.y, Math.cos(a) * sp, Math.sin(a) * sp, {
+                decay: .0075 + Math.random() * .011, size: Math.random() * 2 + 1.2,
+                color: Math.random() < .72 ? r.color : (Math.random() < .5 ? "#ffffff" : r.color2),
+                gravity: .042, drag: .984, twinkle: Math.random() < .3,
+                crackle: r.tipo === "crepitante" && Math.random() < .55
+              });
+            }
+          }
+          if (sparks.length > 2800) sparks.splice(0, sparks.length - 2800);
+          if (r.sound) boom(r.big);
+        }
+        function barrage(n, opts){
+          opts = opts || {};
+          for (var i = 0; i < n; i++){
+            (function(i){
+              setTimeout(function(){
+                launch(undefined, undefined, { sound: opts.sound, big: opts.big && i % 3 === 0 });
+              }, i * (opts.gap || 220));
+            })(i);
+          }
+        }
+        /* El botón de cohetes: tres oleadas y gran final */
+        function grandFinale(){
+          ensureAudio();
+          var waves = reduced ? [5, 6, 8] : [8, 12, 18];
+          var delay = 0;
+          waves.forEach(function(n, wi){
+            for (var i = 0; i < n; i++){
+              (function(i, wi){
+                setTimeout(function(){
+                  launch(W * (.07 + .86 * (n === 1 ? .5 : i / (n - 1))) + (Math.random() - .5) * 40,
+                         H * (.12 + Math.random() * .3),
+                         { sound: true, big: wi === 2 || i % 4 === 0 });
+                }, delay + i * (wi === 2 ? 85 : 150));
+              })(i, wi);
+            }
+            delay += n * (wi === 2 ? 85 : 150) + 620;
+          });
+          setTimeout(confettiBurst, delay - 350);
+        }
+        var frame = 0;
+        function draw(){
+          frame++;
+          ctx2.clearRect(0, 0, W, H);
+          for (var i = 0; i < stars.length; i++){
+            var st = stars[i];
+            var tw = reduced ? .75 : .55 + .45 * Math.sin(frame * .03 + st.p);
+            ctx2.globalAlpha = tw;
+            ctx2.fillStyle = "#f5efe0";
+            ctx2.beginPath(); ctx2.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx2.fill();
+          }
+          ctx2.globalAlpha = 1;
+          ctx2.globalCompositeOperation = "lighter";
+          flashes = flashes.filter(function(f){
+            f.life -= .09;
+            if (f.life <= 0) return false;
+            var grad = ctx2.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+            grad.addColorStop(0, "rgba(255,250,230," + (.5 * f.life) + ")");
+            grad.addColorStop(.35, f.color + Math.floor(70 * f.life).toString(16).padStart(2, "0"));
+            grad.addColorStop(1, "rgba(0,0,0,0)");
+            ctx2.fillStyle = grad;
+            ctx2.beginPath(); ctx2.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx2.fill();
+            return true;
+          });
+          rockets = rockets.filter(function(r){
+            r.x += r.vx; r.y += r.vy; r.vy += .05;
+            ctx2.strokeStyle = r.color;
+            ctx2.lineWidth = 2.4; ctx2.lineCap = "round";
+            ctx2.globalAlpha = .95;
+            ctx2.beginPath(); ctx2.moveTo(r.x, r.y + 16); ctx2.lineTo(r.x, r.y); ctx2.stroke();
+            ctx2.fillStyle = "#fffbe9";
+            ctx2.beginPath(); ctx2.arc(r.x, r.y, 2.6, 0, Math.PI * 2); ctx2.fill();
+            if (Math.random() < .8){
+              addSpark(r.x + (Math.random() - .5) * 3, r.y + 12,
+                       (Math.random() - .5) * .5, 1 + Math.random(),
+                       { decay: .05, size: 1.1, color: "#f7dd9a", gravity: .01, drag: .96 });
+            }
+            if (r.y <= r.targetY || r.vy >= -1){ explode(r); return false; }
+            return true;
+          });
+          var newborn = [];
+          sparks = sparks.filter(function(s){
+            s.px = s.x; s.py = s.y;
+            s.x += s.vx; s.y += s.vy;
+            s.vx *= s.drag; s.vy = s.vy * s.drag + s.gravity;
+            s.life -= s.decay;
+            if (s.life <= 0){
+              if (s.crackle && sparks.length < 2600){
+                for (var k = 0; k < 3; k++){
+                  var a = Math.random() * Math.PI * 2, sp = .6 + Math.random() * 1.3;
+                  newborn.push({
+                    x: s.x, y: s.y, px: s.x, py: s.y,
+                    vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+                    life: .55, decay: .045, color: "#ffffff", size: 1.2,
+                    gravity: .03, drag: .94, twinkle: true, crackle: false
+                  });
+                }
+              }
+              return false;
+            }
+            var alpha = Math.max(s.life, 0);
+            if (s.twinkle && s.life < .45 && Math.random() < .45) alpha *= .2;
+            ctx2.globalAlpha = alpha;
+            ctx2.strokeStyle = s.color;
+            ctx2.lineWidth = s.size;
+            ctx2.lineCap = "round";
+            ctx2.beginPath();
+            ctx2.moveTo(s.px - s.vx * 1.6, s.py - s.vy * 1.6);
+            ctx2.lineTo(s.x, s.y);
+            ctx2.stroke();
+            return true;
+          });
+          sparks = sparks.concat(newborn);
+          ctx2.globalAlpha = 1;
+          ctx2.globalCompositeOperation = "source-over";
+          confetti = confetti.filter(function(c){
+            c.y += c.vy; c.sway += .05; c.rot += c.vr;
+            c.x += Math.sin(c.sway) * 1.4;
+            if (c.y > H + 24) return false;
+            ctx2.save();
+            ctx2.translate(c.x, c.y); ctx2.rotate(c.rot);
+            ctx2.fillStyle = c.color;
+            ctx2.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+            ctx2.restore();
+            return true;
+          });
+          requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+        tick(); setInterval(tick, 200);
+        if (yaEsAnoNuevo){ barrage(12); confettiBurst(); }
+        if (!reduced){
+          setTimeout(function(){ launch(); }, 600);
+          setTimeout(function(){ launch(); }, 1300);
+          setTimeout(function(){ launch(); }, 2100);
+          setInterval(function(){
+            if (document.hidden) return;
+            if (Math.random() < .8) launch();
+            if (Math.random() < .35) setTimeout(function(){ launch(); }, 420);
+          }, 3400);
+        }
+
+        document.getElementById("hero").addEventListener("click", function(e){
+          if (e.target.closest("button")) return;
+          ensureAudio();
+          launch(e.clientX, Math.max(e.clientY, 70), { sound: true, big: true });
+          setTimeout(function(){
+            launch(e.clientX + (Math.random() - .5) * 160, Math.max(e.clientY - 40, 70),
+                   { sound: true });
+          }, 260);
+        });
+        document.getElementById("btnCohetes").addEventListener("click", function(){
+          grandFinale();
+        });
+        /* Música: arranca sola si el navegador lo permite (se intenta al
+           cargar) o al primer toque en cualquier sitio, sin botón de
+           abrir tarjeta. El botón solo para o enciende. */
+        function primerToque(e){
+          if (e.target && e.target.closest && e.target.closest("#btnMusica")) return;
+          ensureAudio();
+          if (!music.on && !music.stoppedByUser) startMusic();
+        }
+        document.addEventListener("pointerdown", primerToque);
+        document.addEventListener("keydown", function(){
+          if (!music.on && !music.stoppedByUser) startMusic();
+        });
+        document.getElementById("btnMusica").addEventListener("click", function(){
+          ensureAudio();
+          if (music.on) stopMusic(true);
+          else { music.stoppedByUser = false; startMusic(); }
+        });
+
+        /* ---------- Secuencia de medianoche ----------
+           Hacia atrás desde las 00:00:00 locales: 3-2-1, las 12 campanadas
+           fuertes (parables, la cuenta sigue en silencio) y a las doce en
+           punto «¡Feliz Año!» letra a letra, cohetes por oleadas, confeti
+           y la firma. Arranca sola unos 24 segundos antes de las doce. */
+        var secOverlay = document.getElementById("celebracion");
+        var secCuenta = document.getElementById("secCuenta");
+        var secFase = document.getElementById("secFase");
+        var secNumero = document.getElementById("secNumero");
+        var secDetalle = document.getElementById("secDetalle");
+        var secFeliz = document.getElementById("secFeliz");
+        var secPuntos = [];
+        (function(){
+          var puntosEl = document.getElementById("secPuntos");
+          for (var i = 0; i < 12; i++){
+            var punto = document.createElement("span");
+            puntosEl.appendChild(punto);
+            secPuntos.push(punto);
+          }
+          document.getElementById("secYear").textContent = displayYear;
+        })();
+        var secTimers = [], secCampanadasParadas = false;
+        function secDespues(ms, fn){ secTimers.push(setTimeout(fn, ms)); }
+        function secLimpiarTimers(){ secTimers.forEach(clearTimeout); secTimers = []; }
+        function secMostrarNumero(n){
+          secNumero.textContent = n;
+          secNumero.classList.remove("golpe");
+          void secNumero.offsetWidth;
+          secNumero.classList.add("golpe");
+        }
+        function letrasDoradas(el){
+          var texto = el.textContent;
+          el.textContent = "";
+          texto.split("").forEach(function(letra, i){
+            var span = document.createElement("span");
+            span.className = "letra";
+            span.textContent = letra === " " ? "\u00A0" : letra;
+            span.style.animationDelay = (i * 90) + "ms";
+            el.appendChild(span);
+          });
+        }
+        function iniciarSecuencia(){
+          if (secuenciaEnCurso) return;
+          ensureAudio();
+          secLimpiarTimers();
+          secuenciaEnCurso = true;
+          secCampanadasParadas = false;
+          secuenciaHecha = true;
+          secCuenta.hidden = false;
+          secFeliz.hidden = true;
+          secFeliz.classList.remove("sec-feliz-in");
+          secPuntos.forEach(function(p){ p.classList.remove("on"); });
+          document.getElementById("btnPararSecuencia").hidden = true;
+          secOverlay.hidden = false;
+          document.body.classList.add("en-secuencia");
+          document.body.style.overflow = "hidden";
+          duckMusic(true);
+          /* Todo se programa hacia atrás desde las 00:00:00 locales:
+             3-2-1, las 12 campanadas fuertes sincronizadas con el reloj
+             real y «¡Feliz Año! 2027» letra a letra en el segundo exacto. */
+          var objetivo = target.getTime();
+          function enElMomento(desfaseMs, fn){
+            var espera = objetivo + desfaseMs - Date.now();
+            if (espera < -450) return; /* ya pasó: no amontonar */
+            secDespues(Math.max(0, espera), fn);
+          }
+          secFase.textContent = "Año Nuevo en…";
+          secDetalle.textContent = "";
+          [3, 2, 1].forEach(function(n, i){
+            enElMomento(-24000 + i * 1000, function(){
+              secMostrarNumero(n);
+              if (!secCampanadasParadas) bell(n === 1 ? 880 : 740, 0, .18);
+            });
+          });
+          var intervalo = 1750;
+          for (var i = 0; i < 12; i++){
+            (function(i){
+              /* La duodécima suena 1,75 s antes de las doce */
+              enElMomento(-(12 - i) * intervalo, function(){
+                secFase.textContent = "Las doce campanadas";
+                secMostrarNumero(i + 1);
+                secPuntos[i].classList.add("on");
+                secDetalle.textContent = "Campanada " + (i + 1) + " de 12";
+                if (!secCampanadasParadas){
+                  bell(392, 0, .8);
+                  document.getElementById("btnPararSecuencia").hidden = false;
+                }
+              });
+            })(i);
+          }
+          enElMomento(0, function(){
+            secuenciaEnCurso = false;
+            secCuenta.hidden = true;
+            document.getElementById("btnPararSecuencia").hidden = true;
+            document.getElementById("felizTitulo").textContent = "¡Feliz Año!";
+            document.getElementById("secYear").textContent = displayYear;
+            letrasDoradas(document.getElementById("felizTitulo"));
+            letrasDoradas(document.getElementById("secYear"));
+            secFeliz.hidden = false;
+            secFeliz.classList.add("sec-feliz-in");
+            duckMusic(false);
+            setCelebration();
+            grandFinale();
+            confettiBurst();
+            secDespues(3000, confettiBurst);
+            secDespues(5600, function(){ barrage(10, { sound: true, big: true }); });
+            /* Si en España ya es Año Nuevo, tras el saludo se abren los deseos */
+            comprobarRevelacion();
+            secDespues(9000, function(){
+              if (revelacionPendiente && !secOverlay.hidden){
+                cerrarSecuencia();
+                setTimeout(iniciarRevelacion, 500);
+              }
+            });
+          });
+        }
+        function cerrarSecuencia(){
+          secLimpiarTimers();
+          secuenciaEnCurso = false;
+          secOverlay.hidden = true;
+          document.body.classList.remove("en-secuencia");
+          document.body.style.overflow = "";
+          duckMusic(false);
+          if (revelacionPendiente){
+            revelacionPendiente = false;
+            setTimeout(iniciarRevelacion, 500);
+          }
+        }
+        document.getElementById("btnCerrarSecuencia").addEventListener("click", cerrarSecuencia);
+        document.getElementById("btnCerrarFeliz").addEventListener("click", cerrarSecuencia);
+        document.getElementById("btnPararSecuencia").addEventListener("click", function(){
+          secCampanadasParadas = true;
+          this.hidden = true;
+          secDetalle.textContent = "Campanadas paradas: la cuenta sigue en silencio";
+        });
+        document.addEventListener("keydown", function(e){
+          if (e.key === "Escape" && !secOverlay.hidden) cerrarSecuencia();
+        });
+        secuenciaLista = true;
+
+        /* ---------- Juego de las 12 uvas ---------- */
+        var uvasEl = document.getElementById("uvas");
+        var marcador = document.getElementById("marcador");
+        var resultado = document.getElementById("resultado");
+        var btnEmpezar = document.getElementById("btnEmpezar");
+        var grapes = [];
+        for (var i = 1; i <= 12; i++){
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "uva"; b.textContent = i;
+          b.setAttribute("aria-label", "Uva " + i);
+          (function(idx, btn){
+            btn.addEventListener("click", function(){ eatGrape(idx, btn); });
+          })(i - 1, b);
+          uvasEl.appendChild(b);
+          grapes.push(b);
+        }
+        var playing = false, current = -1, eaten = 0, freeEaten = 0, timers = [];
+        function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+        function resetGrapes(){
+          grapes.forEach(function(g){ g.classList.remove("activa","comida","perdida"); });
+          eaten = 0; freeEaten = 0; current = -1;
+        }
+        function eatGrape(idx, btn){
+          ensureAudio();
+          if (btn.classList.contains("comida")) return;
+          if (playing){
+            if (idx === current){
+              btn.classList.remove("activa"); btn.classList.add("comida");
+              eaten++; pop();
+              marcador.textContent = "Campanada " + (idx + 1) + " de 12 · Uvas a tiempo: " + eaten;
+            }
+            return;
+          }
+          btn.classList.add("comida"); freeEaten++; pop();
+          if (freeEaten === 12){
+            marcador.textContent = "¡Las 12 uvas!";
+            resultado.textContent = "Racimo completo. Ahora prueba a hacerlo al ritmo de las campanadas, como en la Puerta del Sol.";
+            barrage(10, { sound: true, big: true });
+          } else {
+            marcador.textContent = freeEaten + " de 12 uvas";
+          }
+        }
+        function finishGame(){
+          playing = false; current = -1;
+          showStopBells(false); duckMusic(false);
+          btnEmpezar.disabled = false;
+          btnEmpezar.textContent = "Otra vez, que suenen";
+          var msg;
+          if (eaten === 12){
+            msg = "¡Perfecto, las 12 a tiempo! Año redondo garantizado: salud, suerte y brindis sin atragantarse.";
+            barrage(16, { sound: true, big: true });
+            bell(523.25, 0, .42); bell(659.25, .18, .42); bell(783.99, .36, .46);
+          } else if (eaten >= 9){
+            msg = eaten + " de 12. Casi perfecto: la suerte viene de camino, solo ha llegado un pelín tarde a alguna campanada.";
+            barrage(9, { sound: true });
+          } else if (eaten >= 5){
+            msg = eaten + " de 12. Nada mal. La tradición dice que la suerte cuenta igual si te ríes mientras masticas.";
+            barrage(5, { sound: true });
+          } else {
+            msg = eaten + " de 12. Las uvas han ganado esta ronda, pero el año nuevo no guarda rencor. ¿Otra vez?";
+          }
+          marcador.textContent = "¡Feliz Año Nuevo!";
+          resultado.textContent = msg;
+        }
+        function startGame(){
+          ensureAudio();
+          clearTimers(); resetGrapes();
+          playing = true;
+          showStopBells(true); duckMusic(true);
+          btnEmpezar.disabled = true;
+          btnEmpezar.textContent = "Sonando…";
+          resultado.textContent = "";
+          marcador.textContent = "Prepárate…";
+          var interval = 1750, lead = 1400;
+          for (var i = 0; i < 12; i++){
+            (function(i){
+              timers.push(setTimeout(function(){
+                if (i > 0 && !grapes[i - 1].classList.contains("comida")){
+                  grapes[i - 1].classList.remove("activa");
+                  grapes[i - 1].classList.add("perdida");
+                }
+                current = i;
+                grapes[i].classList.add("activa");
+                bell(392, 0, .55);
+                marcador.textContent = "Campanada " + (i + 1) + " de 12 · Uvas a tiempo: " + eaten;
+              }, lead + i * interval));
+            })(i);
+          }
+          timers.push(setTimeout(function(){
+            if (!grapes[11].classList.contains("comida")){
+              grapes[11].classList.remove("activa");
+              grapes[11].classList.add("perdida");
+            }
+            finishGame();
+          }, lead + 12 * interval));
+        }
+        btnEmpezar.addEventListener("click", startGame);
+        document.getElementById("btnCampanadas").addEventListener("click", function(){
+          document.getElementById("seccionUvas").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+          setTimeout(startGame, reduced ? 0 : 650);
+        });
+
+        /* ---------- Deseos ---------- */
+        document.querySelectorAll(".deseo").forEach(function(card){
+          card.addEventListener("click", function(){
+            var open = card.getAttribute("aria-pressed") === "true";
+            card.setAttribute("aria-pressed", String(!open));
+            if (!open){
+              pop();
+              launch(W * (.2 + Math.random() * .6), H * .16, { sound: true, big: true });
+              setTimeout(function(){
+                launch(W * (.2 + Math.random() * .6), H * .22, { sound: true });
+              }, 300);
+            }
+          });
+        });
+
+        /* ---------- Parar las campanadas ---------- */
+        document.getElementById("btnPararCampanadas").addEventListener("click", function(){
+          stopBells();
+          if (playing){
+            clearTimers();
+            playing = false; current = -1;
+            grapes.forEach(function(g){ g.classList.remove("activa"); });
+            btnEmpezar.disabled = false;
+            btnEmpezar.textContent = "Empezar las campanadas";
+            marcador.textContent = "Campanadas paradas";
+            resultado.textContent = "Sin problema: las uvas se comen igual de bien en silencio.";
+          }
+        });
+
+        /* ---------- Arranque: aperturas, estado y música ---------- */
+        registrarApertura();
+        comprobarRevelacion();
+        startMusic();
+      })();
+    </script>
+  </body>
 </html>
